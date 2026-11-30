@@ -1,0 +1,77 @@
+[
+  {
+    "file": "essential_skills.csv",
+    "source": "O*NET",
+    "version": "31.0",
+    "rows": 18201,
+    "columns": 15,
+    "column_names": [
+      "O*NET-SOC Code", "Title", "Element ID", "Element Name", "Scale ID", 
+      "Scale Name", "Data Value", "N", "Standard Error", "Lower CI Bound", 
+      "Upper CI Bound", "Recommend Suppress", "Not Relevant", "Date", "Domain Source"
+    ],
+    "delimiter": ",",
+    "encoding": "utf-8",
+    "relevant_identifier_fields": ["O*NET-SOC Code", "Title", "Element Name", "Scale ID"],
+    "relevant_measurement_fields": ["Data Value"]
+  },
+  {
+    "file": "occupation_data.csv",
+    "source": "O*NET",
+    "version": "31.0",
+    "rows": 1017,
+    "columns": 3,
+    "column_names": ["O*NET-SOC Code", "Title", "Description"],
+    "delimiter": ",",
+    "encoding": "utf-8",
+    "relevant_identifier_fields": ["O*NET-SOC Code", "Title"],
+    "relevant_measurement_fields": []
+  },
+  {
+    "file": "occupations_en.csv",
+    "source": "ESCO",
+    "version": "v1.2.1",
+    "rows": 35204,
+    "columns": 15,
+    "column_names": [
+      "conceptType", "conceptUri", "iscoGroup", "preferredLabel", "altLabels",
+      "hiddenLabels", "status", "modifiedDate", "regulatedProfessionNote", "scopeNote",
+      "definition", "inScheme", "description", "code", "naceCode"
+    ],
+    "delimiter": ",",
+    "encoding": "utf-8",
+    "relevant_identifier_fields": ["conceptUri", "preferredLabel"],
+    "relevant_measurement_fields": []
+  },
+  {
+    "file": "occupationSkillRelations_en.csv",
+    "source": "ESCO",
+    "version": "v1.2.1",
+    "rows": 126052,
+    "columns": 6,
+    "column_names": [
+      "occupationUri", "occupationLabel", "relationType", "skillType", 
+      "skillUri", "skillLabel"
+    ],
+    "delimiter": ",",
+    "encoding": "utf-8",
+    "relevant_identifier_fields": ["occupationUri", "skillUri", "skillLabel"],
+    "relevant_measurement_fields": ["relationType"]
+  },
+  {
+    "file": "skills_en.csv",
+    "source": "ESCO",
+    "version": "v1.2.1",
+    "rows": 104065,
+    "columns": 13,
+    "column_names": [
+      "conceptType", "conceptUri", "skillType", "reuseLevel", "preferredLabel",
+      "altLabels", "hiddenLabels", "status", "modifiedDate", "scopeNote",
+      "definition", "inScheme", "description"
+    ],
+    "delimiter": ",",
+    "encoding": "utf-8",
+    "relevant_identifier_fields": ["conceptUri", "preferredLabel"],
+    "relevant_measurement_fields": []
+  }
+]

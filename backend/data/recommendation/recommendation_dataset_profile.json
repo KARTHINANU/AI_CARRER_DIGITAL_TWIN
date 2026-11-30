@@ -1,0 +1,68 @@
+{
+    "dataset_name": "Synthetic Recommendation Dataset",
+    "description": "Controlled synthetic learner-action dataset for initial ML development.",
+    "num_students": 2000,
+    "num_rows": 30000,
+    "split_counts": {
+        "train": 24000,
+        "val": 3000,
+        "test": 3000
+    },
+    "student_split_counts": {
+        "train": 1600,
+        "val": 200,
+        "test": 200
+    },
+    "roles_represented": [
+        "Software Engineer",
+        "Frontend Developer",
+        "Backend Developer",
+        "Data Scientist",
+        "Machine Learning Engineer",
+        "Data Analyst"
+    ],
+    "action_types": [
+        "SKILL_LEARNING",
+        "CODING_PRACTICE",
+        "PROJECT",
+        "CERTIFICATION",
+        "RESUME_IMPROVEMENT"
+    ],
+    "features": [
+        "sample_id",
+        "student_id",
+        "target_domain",
+        "target_role",
+        "overall_cri",
+        "technical_score",
+        "resume_score",
+        "coding_score",
+        "interview_score",
+        "projects_certifications_score",
+        "total_high_priority_gaps",
+        "total_competency_gaps",
+        "total_optional_gaps",
+        "num_relevant_projects",
+        "has_relevant_certification",
+        "years_experience_inferred",
+        "target_skill_name",
+        "target_skill_required_level",
+        "target_skill_student_level",
+        "target_skill_gap_magnitude",
+        "target_skill_gap_priority",
+        "action_id",
+        "action_type",
+        "difficulty_level",
+        "estimated_effort_hours",
+        "usefulness_score",
+        "split"
+    ],
+    "generated_at": "2026-10-08T16:54:54.641509",
+    "random_seed": 42,
+    "leakage_checks": {
+        "train_test_overlap": true,
+        "train_val_overlap": true,
+        "usefulness_bounds_valid": true,
+        "no_duplicate_rows": true
+    }
+}

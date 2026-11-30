@@ -1,0 +1,22 @@
+{
+  "model_type": "Pipeline(TfidfVectorizer, LogisticRegression)",
+  "dataset_name": "Kaggle Resume Dataset",
+  "dataset_row_count": 2483,
+  "target_column": "category",
+  "train_size": 1986,
+  "test_size": 497,
+  "random_state": 42,
+  "python_version": "3.10.0",
+  "pandas_version": "2.3.3",
+  "numpy_version": "2.2.6",
+  "sklearn_version": "1.7.2",
+  "joblib_version": "1.6.0",
+  "training_timestamp": "2026-10-04T05:55:21.917582+00:00",
+  "metrics": {
+    "accuracy": 0.6599597585513078,
+    "macro_precision": 0.6473729321746938,
+    "macro_recall": 0.6371225766034119,
+    "macro_f1": 0.6264137752050861,
+    "weighted_f1": 0.6468470881289713
+  }
+}

@@ -1,0 +1,116 @@
+{
+    "dataset": "Test Split Only (200 Learners)",
+    "overall_metrics": {
+        "ndcg_at_3": {
+            "baseline": 0.768,
+            "ml": 0.8091,
+            "diff": 0.0412
+        },
+        "ndcg_at_5": {
+            "baseline": 0.7903,
+            "ml": 0.8214,
+            "diff": 0.031
+        },
+        "precision_at_3": {
+            "baseline": 0.0683,
+            "ml": 0.07
+        },
+        "recall_at_3": {
+            "baseline": 0.9925,
+            "ml": 0.995
+        },
+        "precision_at_5": {
+            "baseline": 0.043,
+            "ml": 0.043
+        },
+        "recall_at_5": {
+            "baseline": 0.9975,
+            "ml": 0.9975
+        }
+    },
+    "robustness_stats": {
+        "mean_improvement": 0.0412,
+        "median_improvement": 0.0305,
+        "std_improvement": 0.1719,
+        "ml_win_percentage": 60.5,
+        "baseline_win_percentage": 30.0,
+        "tie_percentage": 9.5
+    },
+    "statistical_tests": {
+        "paired_t_test": {
+            "statistic": 3.3865,
+            "p_value": 0.0008528885122028899
+        },
+        "wilcoxon_signed_rank": {
+            "statistic": 5391.0,
+            "p_value": 5.5824830699800864e-05
+        },
+        "cohens_d_effect_size": 0.2395,
+        "n_learners": 200,
+        "significant_at_05": true
+    },
+    "role_analysis": {
+        "Data Scientist": {
+            "count": 28,
+            "bl_ndcg3": 0.7744,
+            "ml_ndcg3": 0.817,
+            "diff": 0.0426
+        },
+        "Frontend Developer": {
+            "count": 35,
+            "bl_ndcg3": 0.7987,
+            "ml_ndcg3": 0.8141,
+            "diff": 0.0154
+        },
+        "Data Analyst": {
+            "count": 35,
+            "bl_ndcg3": 0.7978,
+            "ml_ndcg3": 0.8492,
+            "diff": 0.0514
+        },
+        "Software Engineer": {
+            "count": 35,
+            "bl_ndcg3": 0.7618,
+            "ml_ndcg3": 0.7878,
+            "diff": 0.026
+        },
+        "Machine Learning Engineer": {
+            "count": 33,
+            "bl_ndcg3": 0.7574,
+            "ml_ndcg3": 0.8588,
+            "diff": 0.1015
+        },
+        "Backend Developer": {
+            "count": 34,
+            "bl_ndcg3": 0.717,
+            "ml_ndcg3": 0.7301,
+            "diff": 0.0131
+        }
+    },
+    "cri_analysis": {
+        "MEDIUM": {
+            "count": 93,
+            "bl_ndcg3": 0.7727,
+            "ml_ndcg3": 0.8325,
+            "diff": 0.0599
+        },
+        "HIGH": {
+            "count": 50,
+            "bl_ndcg3": 0.7617,
+            "ml_ndcg3": 0.7786,
+            "diff": 0.0169
+        },
+        "LOW": {
+            "count": 57,
+            "bl_ndcg3": 0.7659,
+            "ml_ndcg3": 0.7978,
+            "diff": 0.0319
+        }
+    },
+    "leakage_checks": {
+        "test_used_for_training": false,
+        "usefulness_score_as_feature": false,
+        "baseline_uses_usefulness_score": false
+    },
+    "multi_seed_evaluation": "Skipped to explicitly preserve the exact production dataset and model artifact generated in Step 4B/4D without overwriting them or introducing undocumented variations."
+}

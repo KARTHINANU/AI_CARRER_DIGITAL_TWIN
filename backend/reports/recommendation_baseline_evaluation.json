@@ -1,0 +1,23 @@
+{
+    "dataset_split": "test",
+    "num_test_learners": 200,
+    "metrics": {
+        "ndcg_at_3": 0.768,
+        "precision_at_3": 0.0683,
+        "recall_at_3": 0.9925,
+        "ndcg_at_5": 0.7903,
+        "precision_at_5": 0.043,
+        "recall_at_5": 0.9975
+    },
+    "methodology": {
+        "baseline_algorithm": "Deterministic Rule-Based Weighted Sum (RecommendationBaselineService)",
+        "features_used": [
+            "gap_priority",
+            "gap_magnitude",
+            "CRI components",
+            "difficulty_level"
+        ],
+        "target_leakage_checks": "usefulness_score explicitly excluded from baseline calculation",
+        "evaluation_grouping": "Metrics calculated per-learner and averaged across test set"
+    }
+}

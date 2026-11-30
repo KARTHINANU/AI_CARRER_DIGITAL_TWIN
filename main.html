@@ -1,0 +1,4332 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Twin — AI Career Digital Twin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --void: #0B0E14;
+      --panel: #11151F;
+      --panel2: #161B28;
+      --line: #232A3A;
+      --line-soft: #1B2130;
+      --ink: #E9ECF4;
+      --muted: #8A93A6;
+      --muted-dim: #5C6478;
+      --cyan: #45D8C0;
+      --cyan-dim: #1E3A38;
+      --amber: #F2A93B;
+      --amber-dim: #3A2E17;
+      --red: #F2545B;
+      --red-dim: #3A1E20;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--void);
+      color: var(--ink);
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1,
+    h2,
+    h3,
+    .display {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    .mono {
+      font-family: 'IBM Plex Mono', monospace;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    input,
+    select,
+    textarea {
+      font-family: inherit;
+    }
+
+    /*scrollbar*/
+    ::-webkit-scrollbar {
+      width: 10px;
+      height: 10px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--line);
+      border-radius: 8px;
+    }
+
+    /* landing*/
+    #view-landing {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background:
+        radial-gradient(circle at 15% 8%, rgba(69, 216, 192, 0.10), transparent 40%),
+        radial-gradient(circle at 88% 82%, rgba(242, 169, 59, 0.08), transparent 40%),
+        var(--void);
+    }
+
+    .nav-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 26px 48px;
+      border-bottom: 1px solid var(--line-soft);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 19px;
+      letter-spacing: 0.2px;
+    }
+
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .brand-mark svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: 12px;
+    }
+
+    .btn {
+      border-radius: 9px;
+      padding: 10px 18px;
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--ink);
+      transition: all .15s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--muted);
+    }
+
+    .btn-primary {
+      background: var(--cyan);
+      border: 1px solid var(--cyan);
+      color: #08120F;
+    }
+
+    .btn-primary:hover {
+      background: #5CE6CE;
+      border-color: #5CE6CE;
+    }
+
+    .btn-ghost {
+      border: 1px solid transparent;
+      color: var(--muted);
+    }
+
+    .btn-ghost:hover {
+      color: var(--ink);
+    }
+
+    .btn-block {
+      width: 100%;
+      padding: 12px 18px;
+    }
+
+    .btn-danger-outline {
+      border: 1px solid var(--red);
+      color: var(--red);
+      background: transparent;
+    }
+
+    .btn-danger-outline:hover {
+      background: var(--red-dim);
+    }
+
+    .hero {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      padding: 40px 48px 60px;
+      gap: 64px;
+      max-width: 1280px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .hero-copy {
+      flex: 1.1;
+      min-width: 340px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      color: var(--cyan);
+      text-transform: uppercase;
+      margin-bottom: 22px;
+      border: 1px solid var(--cyan-dim);
+      background: var(--cyan-dim);
+      padding: 6px 12px;
+      border-radius: 20px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--cyan);
+    }
+
+    .hero h1 {
+      font-size: 52px;
+      line-height: 1.08;
+      font-weight: 700;
+      margin: 0 0 22px;
+      letter-spacing: -0.5px;
+    }
+
+    .hero h1 span {
+      color: var(--cyan);
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.65;
+      max-width: 520px;
+      margin: 0 0 32px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .hero-note {
+      color: var(--muted-dim);
+      font-size: 13px;
+      margin-top: 18px;
+    }
+
+    .hero-visual {
+      flex: 1;
+      min-width: 320px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .twin-mirror {
+      width: 100%;
+      max-width: 420px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 26px;
+      position: relative;
+    }
+
+    .twin-mirror-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .twin-mirror-head .tag {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      color: var(--muted-dim);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .twin-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .twin-col {
+      background: var(--panel2);
+      border: 1px solid var(--line-soft);
+      border-radius: 10px;
+      padding: 16px;
+    }
+
+    .twin-col h4 {
+      margin: 0 0 12px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .twin-col.current h4 {
+      color: var(--cyan);
+    }
+
+    .twin-col.target h4 {
+      color: var(--amber);
+    }
+
+    .skill-chip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      padding: 6px 0;
+      color: var(--ink);
+    }
+
+    .skill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .dot-on {
+      background: var(--cyan);
+      box-shadow: 0 0 8px rgba(69, 216, 192, 0.6);
+    }
+
+    .dot-off {
+      background: var(--red);
+      opacity: 0.55;
+    }
+
+    .dot-target {
+      background: var(--amber);
+    }
+
+    .twin-mirror-foot {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line-soft);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .twin-mirror-foot .cri-preview {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 26px;
+      font-weight: 600;
+      color: var(--cyan);
+    }
+
+    .twin-mirror-foot .cri-label {
+      font-size: 11px;
+      color: var(--muted-dim);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .strip {
+      border-top: 1px solid var(--line-soft);
+      padding: 34px 48px;
+      display: flex;
+      gap: 48px;
+      max-width: 1280px;
+      margin: 0 auto;
+      width: 100%;
+      flex-wrap: wrap;
+    }
+
+    .strip-item {
+      flex: 1;
+      min-width: 180px;
+    }
+
+    .strip-item .num {
+      font-family: 'IBM Plex Mono', monospace;
+      color: var(--cyan);
+      font-size: 13px;
+      margin-bottom: 6px;
+    }
+
+    .strip-item h5 {
+      margin: 0 0 6px;
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .strip-item p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    /* ============ AUTH ============ */
+    #view-auth {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px;
+      background: radial-gradient(circle at 50% 0%, rgba(69, 216, 192, 0.08), transparent 45%), var(--void);
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 400px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 36px;
+    }
+
+    .auth-card .brand {
+      justify-content: center;
+      margin-bottom: 26px;
+    }
+
+    .auth-tabs {
+      display: flex;
+      background: var(--panel2);
+      border: 1px solid var(--line-soft);
+      border-radius: 10px;
+      padding: 4px;
+      margin-bottom: 24px;
+    }
+
+    .auth-tab {
+      flex: 1;
+      text-align: center;
+      padding: 9px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      border: none;
+      background: transparent;
+    }
+
+    .auth-tab.active {
+      background: var(--cyan);
+      color: #08120F;
+    }
+
+    .field {
+      margin-bottom: 16px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 7px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      background: var(--panel2);
+      border: 1px solid var(--line);
+      color: var(--ink);
+      border-radius: 9px;
+      padding: 11px 13px;
+      font-size: 14px;
+      outline: none;
+      transition: border-color .15s;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--cyan);
+    }
+
+    .select-inline {
+      background: var(--panel2);
+      border: 1px solid var(--line);
+      color: var(--ink);
+      border-radius: 9px;
+      padding: 9px 13px;
+      font-size: 13px;
+      outline: none;
+      flex-shrink: 0;
+    }
+
+    .select-inline:focus {
+      border-color: var(--cyan);
+    }
+
+    .sql-input {
+      width: 100%;
+      background: #0A0D14;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 12px;
+      color: #B9C4D9;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12.5px;
+      margin-bottom: 10px;
+      resize: vertical;
+      box-sizing: border-box;
+    }
+
+    .sql-input:focus {
+      outline: none;
+      border-color: var(--cyan);
+    }
+
+    .schema-block {
+      background: #0A0D14;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 12px 14px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      color: #7C9CF2;
+      white-space: pre-wrap;
+      margin-bottom: 10px;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 12px;
+      margin-bottom: 6px;
+    }
+
+    .quiz-option {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 11px 14px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: border-color .15s;
+    }
+
+    .quiz-option:hover {
+      border-color: var(--muted);
+    }
+
+    .quiz-option input {
+      accent-color: var(--cyan);
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    .field-hint {
+      font-size: 12px;
+      color: var(--muted-dim);
+      margin-top: 6px;
+    }
+
+    .auth-foot {
+      text-align: center;
+      margin-top: 18px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .auth-error {
+      background: var(--red-dim);
+      border: 1px solid var(--red);
+      color: #FFC3C6;
+      font-size: 13px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+    }
+
+    /* ============ APP SHELL ============ */
+    #view-app {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      width: 252px;
+      flex-shrink: 0;
+      background: var(--panel);
+      border-right: 1px solid var(--line-soft);
+      display: flex;
+      flex-direction: column;
+      padding: 22px 0;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+    }
+
+    .sidebar .brand {
+      padding: 0 22px 22px;
+      border-bottom: 1px solid var(--line-soft);
+      margin-bottom: 14px;
+    }
+
+    .side-nav {
+      flex: 1;
+      overflow-y: auto;
+      padding: 0 12px;
+    }
+
+    .side-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 14px;
+      border-radius: 9px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 500;
+      margin-bottom: 3px;
+      border-left: 2px solid transparent;
+      position: relative;
+    }
+
+    .side-link .ic {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      opacity: 0.8;
+    }
+
+    .side-link .step-badge {
+      margin-left: auto;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 4px;
+      border-radius: 10px;
+      font-size: 10.5px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'IBM Plex Mono', monospace;
+      border: 1px solid var(--line);
+      color: var(--muted-dim);
+      flex-shrink: 0;
+      box-sizing: border-box;
+      transition: all 0.2s ease;
+    }
+
+    .side-link.done .step-badge {
+      background: var(--cyan-dim);
+      border-color: var(--cyan);
+      color: var(--cyan);
+      font-weight: 700;
+    }
+
+    .side-link:hover {
+      background: var(--panel2);
+      color: var(--ink);
+    }
+
+    .side-link.active {
+      background: var(--panel2);
+      color: var(--ink);
+      border-left-color: var(--cyan);
+    }
+
+    .side-foot {
+      padding: 14px 22px 0;
+      border-top: 1px solid var(--line-soft);
+      margin-top: 14px;
+    }
+
+    .side-user {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--cyan-dim);
+      border: 1px solid var(--cyan);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: var(--cyan);
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+
+    .side-user-name {
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    .side-user-role {
+      font-size: 11px;
+      color: var(--muted-dim);
+    }
+
+    .main {
+      flex: 1;
+      min-width: 0;
+      padding: 36px 44px 64px;
+    }
+
+    .page {
+      display: none;
+      animation: fadeIn .25s ease;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .page-head {
+      margin-bottom: 28px;
+    }
+
+    .page-head .eyebrow2 {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      color: var(--cyan);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .page-head h1 {
+      font-size: 28px;
+      margin: 0 0 8px;
+      font-weight: 700;
+    }
+
+    .page-head p {
+      color: var(--muted);
+      font-size: 14px;
+      margin: 0;
+      max-width: 640px;
+      line-height: 1.55;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 26px;
+      margin-bottom: 20px;
+    }
+
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 18px;
+      gap: 12px;
+    }
+
+    .card-head h3 {
+      margin: 0 0 4px;
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .card-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 16px;
+    }
+
+    @media (max-width:760px) {
+
+      .grid-2,
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        flex-direction: column;
+      }
+
+      .sidebar {
+        position: relative;
+        height: auto;
+      }
+
+      #view-app {
+        flex-direction: column;
+      }
+    }
+
+    .tag-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 20px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .pill-ok {
+      background: var(--cyan-dim);
+      color: var(--cyan);
+      border: 1px solid var(--cyan);
+    }
+
+    .pill-warn {
+      background: var(--amber-dim);
+      color: var(--amber);
+      border: 1px solid var(--amber);
+    }
+
+    .pill-off {
+      background: var(--panel2);
+      color: var(--muted-dim);
+      border: 1px solid var(--line);
+    }
+
+    /* Overview stat tiles */
+    .stat-tile {
+      background: var(--panel2);
+      border: 1px solid var(--line-soft);
+      border-radius: 12px;
+      padding: 18px;
+    }
+
+    .stat-tile .lbl {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--muted-dim);
+      margin-bottom: 8px;
+    }
+
+    .stat-tile .val {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 26px;
+      font-weight: 600;
+    }
+
+    .stat-tile .sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* Progress checklist */
+    .flow-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .flow-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line-soft);
+    }
+
+    .flow-item:last-child {
+      border-bottom: none;
+    }
+
+    .flow-check {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1.5px solid var(--line);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      color: var(--muted-dim);
+    }
+
+    .flow-item.complete .flow-check {
+      background: var(--cyan);
+      border-color: var(--cyan);
+      color: #08120F;
+    }
+
+    .flow-item.complete .flow-check::after {
+      content: "✓";
+    }
+
+    .flow-body {
+      flex: 1;
+    }
+
+    .flow-body h4 {
+      margin: 0 0 2px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .flow-body p {
+      margin: 0;
+      font-size: 12px;
+      color: var(--muted-dim);
+    }
+
+    .flow-arrow {
+      font-size: 12px;
+      color: var(--muted-dim);
+    }
+
+    /* form */
+    .form-actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 8px;
+      justify-content: flex-end;
+    }
+
+    textarea {
+      min-height: 70px;
+      resize: vertical;
+    }
+
+    /* upload dropzone */
+    .dropzone {
+      border: 1.5px dashed var(--line);
+      border-radius: 12px;
+      padding: 36px 20px;
+      text-align: center;
+      background: var(--panel2);
+      transition: border-color .15s;
+    }
+
+    .dropzone.drag {
+      border-color: var(--cyan);
+      background: var(--cyan-dim);
+    }
+
+    .dropzone .ic-upload {
+      width: 36px;
+      height: 36px;
+      color: var(--muted-dim);
+      margin: 0 auto 12px;
+    }
+
+    .dropzone h4 {
+      margin: 0 0 6px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .dropzone p {
+      margin: 0 0 16px;
+      font-size: 12px;
+      color: var(--muted-dim);
+    }
+
+    .file-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 9px 14px;
+      font-size: 13px;
+      margin-top: 10px;
+    }
+
+    .file-chip .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--cyan);
+    }
+
+    .spinner {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      border-top-color: var(--ink);
+      animation: spin 0.7s linear infinite;
+      display: inline-block;
+      vertical-align: -3px;
+      margin-right: 8px;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* extraction result */
+    .extract-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .extract-block {
+      background: var(--panel2);
+      border: 1px solid var(--line-soft);
+      border-radius: 10px;
+      padding: 16px;
+    }
+
+    .extract-block h5 {
+      margin: 0 0 10px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--muted);
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      padding: 5px 10px;
+      border-radius: 7px;
+      font-size: 12px;
+    }
+
+    .mini-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13px;
+      color: var(--ink);
+      line-height: 1.8;
+    }
+
+    /* coding */
+    .q-card {
+      background: var(--panel2);
+      border: 1px solid var(--line-soft);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 14px;
+    }
+
+    .q-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .q-title {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .q-diff {
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .diff-easy {
+      background: var(--cyan-dim);
+      color: var(--cyan);
+    }
+
+    .diff-med {
+      background: var(--amber-dim);
+      color: var(--amber);
+    }
+
+    .diff-hard {
+      background: var(--red-dim);
+      color: var(--red);
+    }
+
+    .q-desc {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 12px;
+      line-height: 1.5;
+    }
+
+    .code-editor {
+      background: #0A0D14;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 14px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12.5px;
+      color: #B9C4D9;
+      min-height: 120px;
+      white-space: pre;
+      overflow-x: auto;
+      margin-bottom: 10px;
+    }
+
+    .q-result {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 10px;
+      font-size: 13px;
+    }
+
+    .q-result .bar-track {
+      flex: 1;
+      height: 6px;
+      background: var(--line);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .q-result .bar-fill {
+      height: 100%;
+      background: var(--cyan);
+    }
+
+    /* video/interview */
+    .metric-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line-soft);
+    }
+
+    .metric-row:last-child {
+      border-bottom: none;
+    }
+
+    .metric-name {
+      width: 150px;
+      font-size: 13px;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .metric-bar-track {
+      flex: 1;
+      height: 8px;
+      background: var(--panel2);
+      border-radius: 5px;
+      overflow: hidden;
+      border: 1px solid var(--line-soft);
+    }
+
+    .metric-bar-fill {
+      height: 100%;
+      border-radius: 5px;
+      background: linear-gradient(90deg, var(--cyan), #7EF0DE);
+    }
+
+    .metric-val {
+      width: 38px;
+      text-align: right;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+
+    /* CRI page */
+    .cri-tabs {
+      display: flex;
+      gap: 6px;
+      border-bottom: 1px solid var(--line-soft);
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .cri-tab {
+      padding: 11px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      border: none;
+      background: transparent;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -1px;
+    }
+
+    .cri-tab.active {
+      color: var(--cyan);
+      border-bottom-color: var(--cyan);
+    }
+
+    .subpage {
+      display: none;
+    }
+
+    .subpage.active {
+      display: block;
+    }
+
+    .gauge-wrap {
+      display: flex;
+      gap: 32px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .gauge-score {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 46px;
+      font-weight: 600;
+      fill: var(--ink);
+    }
+
+    .gauge-legend {
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .legend-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--line-soft);
+    }
+
+    .legend-row:last-child {
+      border-bottom: none;
+    }
+
+    .legend-swatch {
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+
+    .legend-label {
+      flex: 1;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .legend-val {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .legend-weight {
+      font-size: 11px;
+      color: var(--muted-dim);
+      width: 44px;
+      text-align: right;
+    }
+
+    .strength-gap-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 6px;
+    }
+
+    .sg-box {
+      border-radius: 10px;
+      padding: 16px;
+    }
+
+    .sg-strength {
+      background: var(--cyan-dim);
+      border: 1px solid var(--cyan);
+    }
+
+    .sg-gap {
+      background: var(--red-dim);
+      border: 1px solid var(--red);
+    }
+
+    .sg-box h5 {
+      margin: 0 0 10px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    .sg-strength h5 {
+      color: var(--cyan);
+    }
+
+    .sg-gap h5 {
+      color: #FF8A90;
+    }
+
+    .sg-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      font-size: 13px;
+    }
+
+    .sg-list li {
+      padding: 4px 0;
+    }
+
+    .gap-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--line-soft);
+    }
+
+    .gap-row:last-child {
+      border-bottom: none;
+    }
+
+    .gap-skill {
+      flex: 1;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .gap-priority {
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      flex-shrink: 0;
+    }
+
+    .pr-critical {
+      background: var(--red-dim);
+      color: #FF8A90;
+    }
+
+    .pr-moderate {
+      background: var(--amber-dim);
+      color: var(--amber);
+    }
+
+    .pr-weak {
+      background: var(--panel2);
+      color: var(--muted);
+      border: 1px solid var(--line);
+    }
+
+    .rec-card {
+      background: var(--panel2);
+      border: 1px solid var(--line-soft);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 14px;
+    }
+
+    .rec-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .rec-card h4 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .rec-meta {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .rec-meta-item {
+      font-size: 12px;
+      color: var(--muted-dim);
+    }
+
+    .rec-meta-item b {
+      display: block;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .rec-reason {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .week-track {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+    }
+
+    .week-block {
+      background: var(--panel2);
+      border: 1px solid var(--line-soft);
+      border-radius: 10px;
+      padding: 14px 12px;
+    }
+
+    .week-block .wk {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      color: var(--cyan);
+      margin-bottom: 8px;
+    }
+
+    .week-block .wtitle {
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+
+    @media (max-width:900px) {
+      .week-track {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .explain-box {
+      background: var(--panel2);
+      border: 1px solid var(--line-soft);
+      border-left: 3px solid var(--cyan);
+      border-radius: 10px;
+      padding: 16px 18px;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-top: 14px;
+    }
+
+    .explain-box b {
+      color: var(--ink);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--muted);
+    }
+
+    .empty-state h3 {
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    .empty-state p {
+      font-size: 13px;
+      max-width: 380px;
+      margin: 0 auto 20px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ============================================================ LANDING ============================================================ -->
+  <div id="view-landing">
+    <div class="nav-top">
+      <div class="brand">
+        <span class="brand-mark">
+          <svg viewBox="0 0 32 32" fill="none">
+            <rect x="2" y="2" width="12" height="28" rx="3" stroke="#45D8C0" stroke-width="1.6" />
+            <rect x="18" y="2" width="12" height="28" rx="3" stroke="#F2A93B" stroke-width="1.6"
+              stroke-dasharray="3 2.5" />
+          </svg>
+        </span>
+        Twin
+      </div>
+      <div class="nav-actions">
+        <button class="btn btn-ghost" onclick="openAuth('login')">Log in</button>
+        <button class="btn btn-primary" onclick="openAuth('signup')">Get started</button>
+      </div>
+    </div>
+
+    <div class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">AI Career Digital Twin</div>
+        <h1>A living model of your <span>career readiness</span> — not just a placement score.</h1>
+        <p>Upload your resume, take a coding assessment, and complete a mock interview. Twin builds an explainable model
+          of where you stand against your target role, and tells you exactly what to do next.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" onclick="openAuth('signup')">Create your Twin →</button>
+          <button class="btn btn-ghost" onclick="openAuth('login')">I already have an account</button>
+        </div>
+        <div class="hero-note">No real files leave your browser in this preview build — see the note in your dashboard
+          footer.</div>
+      </div>
+      <div class="hero-visual">
+        <div class="twin-mirror">
+          <div class="twin-mirror-head">
+            <span class="tag">Current ↔ Target</span>
+            <span class="tag">AI Engineer</span>
+          </div>
+          <div class="twin-cols">
+            <div class="twin-col current">
+              <h4>Your Twin</h4>
+              <div class="skill-chip"><span class="skill-dot dot-on"></span>Python</div>
+              <div class="skill-chip"><span class="skill-dot dot-on"></span>SQL</div>
+              <div class="skill-chip"><span class="skill-dot dot-on"></span>Machine Learning</div>
+              <div class="skill-chip"><span class="skill-dot dot-off"></span>Deep Learning</div>
+              <div class="skill-chip"><span class="skill-dot dot-off"></span>Docker</div>
+            </div>
+            <div class="twin-col target">
+              <h4>Target Role Needs</h4>
+              <div class="skill-chip"><span class="skill-dot dot-target"></span>Python</div>
+              <div class="skill-chip"><span class="skill-dot dot-target"></span>Deep Learning</div>
+              <div class="skill-chip"><span class="skill-dot dot-target"></span>TensorFlow</div>
+              <div class="skill-chip"><span class="skill-dot dot-target"></span>Docker</div>
+              <div class="skill-chip"><span class="skill-dot dot-target"></span>Cloud</div>
+            </div>
+          </div>
+          <div class="twin-mirror-foot">
+            <div>
+              <div class="cri-label">Career Readiness Index</div>
+              <div class="cri-preview">74/100</div>
+            </div>
+            <div class="tag-pill pill-warn">3 gaps found</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="strip">
+      <div class="strip-item">
+        <div class="num">01 / RESUME</div>
+        <h5>NLP + LLM extraction</h5>
+        <p>Skills, projects, certifications and experience pulled into a structured profile.</p>
+      </div>
+      <div class="strip-item">
+        <div class="num">02 / CODING</div>
+        <h5>Auto-graded assessment</h5>
+        <p>Timed problems, executed and scored automatically.</p>
+      </div>
+      <div class="strip-item">
+        <div class="num">03 / INTERVIEW</div>
+        <h5>Communication scoring</h5>
+        <p>Speech clarity, structure and confidence from a short video answer.</p>
+      </div>
+      <div class="strip-item">
+        <div class="num">04 / CRI</div>
+        <h5>Explainable score</h5>
+        <p>A transparent, weighted index — never a black-box number.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================ AUTH ============================================================ -->
+  <div id="view-auth" class="hidden">
+    <div class="auth-card">
+      <div class="brand">
+        <span class="brand-mark"><svg viewBox="0 0 32 32" fill="none">
+            <rect x="2" y="2" width="12" height="28" rx="3" stroke="#45D8C0" stroke-width="1.6" />
+            <rect x="18" y="2" width="12" height="28" rx="3" stroke="#F2A93B" stroke-width="1.6"
+              stroke-dasharray="3 2.5" />
+          </svg></span>
+        Twin
+      </div>
+      <div class="auth-tabs">
+        <button class="auth-tab" id="tab-signup" onclick="switchAuthTab('signup')">Sign up</button>
+        <button class="auth-tab" id="tab-login" onclick="switchAuthTab('login')">Log in</button>
+      </div>
+      <div id="auth-error" class="auth-error hidden"></div>
+
+      <form id="form-signup" onsubmit="return handleSignup(event)">
+        <div class="field"><label>Full name</label><input type="text" id="su-name" required
+            placeholder="e.g. Aditi Sharma"></div>
+        <div class="field"><label>Email</label><input type="email" id="su-email" required placeholder="you@college.edu">
+        </div>
+        <div class="field"><label>Password</label><input type="password" id="su-password" required minlength="8"
+            placeholder="At least 8 characters"></div>
+        <button class="btn btn-primary btn-block" type="submit">Create account</button>
+        <div class="auth-foot">Already have a Twin? <a href="#" onclick="switchAuthTab('login');return false;"
+            style="color:var(--cyan);font-weight:600;">Log in</a></div>
+      </form>
+
+      <form id="form-login" class="hidden" onsubmit="return handleLogin(event)">
+        <div class="field"><label>Email</label><input type="email" id="li-email" required placeholder="you@college.edu">
+        </div>
+        <div class="field"><label>Password</label><input type="password" id="li-password" required
+            placeholder="Your password"></div>
+        <button class="btn btn-primary btn-block" type="submit">Log in</button>
+        <div class="auth-foot">New here? <a href="#" onclick="switchAuthTab('signup');return false;"
+            style="color:var(--cyan);font-weight:600;">Create an account</a></div>
+      </form>
+      <div style="text-align:center;margin-top:16px;"><a href="#" onclick="showView('landing');return false;"
+          style="font-size:12px;color:var(--muted-dim);">← Back to home</a></div>
+    </div>
+  </div>
+
+  <!-- ============================================================ APP SHELL ============================================================ -->
+  <div id="view-app" class="hidden">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-mark"><svg viewBox="0 0 32 32" fill="none">
+            <rect x="2" y="2" width="12" height="28" rx="3" stroke="#45D8C0" stroke-width="1.6" />
+            <rect x="18" y="2" width="12" height="28" rx="3" stroke="#F2A93B" stroke-width="1.6"
+              stroke-dasharray="3 2.5" />
+          </svg></span>
+        Twin
+      </div>
+      <nav class="side-nav">
+        <a href="#" class="side-link" data-page="overview" onclick="return goPage('overview')">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <rect x="3" y="3" width="7" height="7" rx="1.5" />
+            <rect x="14" y="3" width="7" height="7" rx="1.5" />
+            <rect x="3" y="14" width="7" height="7" rx="1.5" />
+            <rect x="14" y="14" width="7" height="7" rx="1.5" />
+          </svg>
+          Overview
+        </a>
+        <a href="#" class="side-link" data-page="profile" onclick="return goPage('profile')">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <circle cx="12" cy="8" r="3.4" />
+            <path d="M4 20c1.4-4 4.4-6 8-6s6.6 2 8 6" />
+          </svg>
+          Profile
+          <span class="step-badge" id="badge-profile">1</span>
+        </a>
+        <a href="#" class="side-link" data-page="resume" onclick="return goPage('resume')">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M6 3h9l4 4v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z" />
+            <path d="M14 3v4h4" />
+          </svg>
+          Resume
+          <span class="step-badge" id="badge-resume">2</span>
+        </a>
+        <a href="#" class="side-link" data-page="quiz" onclick="return goPage('quiz')">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M9 11l3 3L22 4M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11" />
+          </svg>
+          Technical Quiz
+          <span class="step-badge" id="badge-quiz">3</span>
+        </a>
+        <a href="#" class="side-link" data-page="coding" onclick="return goPage('coding')">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M8 9l-4 4 4 4M16 9l4 4-4 4" />
+          </svg>
+          <span id="side-coding-label">Applied Test</span>
+          <span class="step-badge" id="badge-coding">4</span>
+        </a>
+        <a href="#" class="side-link" data-page="interview" onclick="return goPage('interview')">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M4 5h13v10H8l-4 3z" />
+            <circle cx="18.5" cy="15.5" r="3.5" />
+          </svg>
+          Interview
+          <span class="step-badge" id="badge-interview">5</span>
+        </a>
+        <a href="#" class="side-link" data-page="cri" onclick="return goPage('cri')">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 7v5l3 2" />
+          </svg>
+          CRI &amp; Recommendations
+          <span class="step-badge" id="badge-cri">6</span>
+        </a>
+        <a href="#" class="side-link" data-page="history" onclick="return goPage('history')"
+          style="margin-top:10px;padding-top:14px;border-top:1px solid var(--line-soft);">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M3 12a9 9 0 1 0 3-6.7" />
+            <path d="M3 4v5h5" />
+            <path d="M12 7v5l3 2" />
+          </svg>
+          History
+        </a>
+        <button class="btn btn-ghost btn-block"
+          style="text-align:left;margin-top:10px;color:var(--cyan);font-weight:600;padding:12px;"
+          onclick="resetProcess()">
+          <svg class="ic" style="display:inline-block;margin-right:8px;vertical-align:middle;width:20px;height:20px;"
+            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+            <path d="M3 3v5h5" />
+          </svg>
+          Reset process
+        </button>
+      </nav>
+      <div class="side-foot">
+        <div class="side-user">
+          <div class="avatar" id="side-avatar">?</div>
+          <div>
+            <div class="side-user-name" id="side-name">—</div>
+            <div class="side-user-role" id="side-role">Set target role</div>
+          </div>
+        </div>
+        <button class="btn btn-ghost btn-block" style="text-align:left;padding-left:0;" onclick="logout()">Log
+          out</button>
+      </div>
+    </aside>
+
+    <main class="main">
+
+      <!-- ---------------- OVERVIEW ---------------- -->
+      <section class="page" id="page-overview">
+        <div class="page-head">
+          <div class="eyebrow2">Dashboard</div>
+          <h1 id="overview-hello">Welcome back</h1>
+          <p>This is your Digital Twin — a live model built from your profile, resume, coding performance and interview
+            assessment. Complete each stage to generate your Career Readiness Index.</p>
+        </div>
+
+        <div class="grid-3" style="margin-bottom:22px;">
+          <div class="stat-tile">
+            <div class="lbl">Career Readiness Index</div>
+            <div class="val" id="ov-cri">—</div>
+            <div class="sub">out of 100</div>
+          </div>
+          <div class="stat-tile">
+            <div class="lbl">Target Role</div>
+            <div class="val" style="font-size:17px;" id="ov-role">Not set</div>
+            <div class="sub" id="ov-domain">—</div><a href="#" onclick="goPage('profile');return false;"
+              style="display:inline-block;margin-top:8px;font-size:12px;color:var(--cyan);font-weight:600;">Edit profile
+              →</a>
+          </div>
+          <div class="stat-tile">
+            <div class="lbl">Skill Gaps</div>
+            <div class="val" id="ov-gaps">—</div>
+            <div class="sub">against target role</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h3>Your assessment flow</h3>
+              <p>Work through each stage in order — every module feeds your Digital Twin.</p>
+            </div>
+          </div>
+          <ul class="flow-list" id="flow-list"></ul>
+        </div>
+      </section>
+
+      <!-- ---------------- PROFILE ---------------- -->
+      <section class="page" id="page-profile">
+        <div class="page-head">
+          <div class="eyebrow2">Step 1</div>
+          <h1>Student profile</h1>
+          <p>This baseline information seeds your Digital Twin and determines which role-skill knowledge base is used
+            for gap analysis.</p>
+        </div>
+        <div class="card">
+          <form id="form-profile" onsubmit="return saveProfile(event)">
+            <div class="grid-2">
+              <div class="field"><label>Name</label><input type="text" id="p-name" required></div>
+              <div class="field"><label>Degree</label><input type="text" id="p-degree" placeholder="e.g. B.Tech"
+                  required></div>
+              <div class="field"><label>Branch</label><input type="text" id="p-branch"
+                  placeholder="e.g. Information Technology" required></div>
+              <div class="field"><label>CGPA</label><input type="number" step="0.01" min="0" max="10" id="p-cgpa"
+                  required></div>
+              <div class="field"><label>Graduation year</label><input type="number" id="p-gradyear" min="2024"
+                  max="2032" required></div>
+              <div class="field"><label>Target domain</label>
+                <select id="p-domain" required onchange="onDomainChange()">
+                  <option value="">Select domain</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label>Target role</label>
+              <select id="p-role" required onchange="updateRoleHint()">
+                <option value="">Select a domain first</option>
+              </select>
+              <div class="field-hint" id="role-hint"></div>
+            </div>
+            <div class="form-actions"><button class="btn btn-primary" type="submit" id="btn-save-profile">Save profile
+                &amp; continue →</button></div>
+          </form>
+        </div>
+      </section>
+
+      <!-- ---------------- RESUME ---------------- -->
+      <section class="page" id="page-resume">
+        <div class="page-head">
+          <div class="eyebrow2">Step 2</div>
+          <h1>Resume intelligence</h1>
+          <p>Upload your resume as a PDF. In production this is parsed by PyMuPDF ; this preview simulates that pipeline
+            so you can see the full flow.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h3>Upload resume.pdf</h3>
+              <p>PDF only, used to extract education, skills, projects, certifications, internships, experience and
+                achievements.</p>
+            </div>
+          </div>
+          <div class="dropzone" id="dropzone">
+            <svg class="ic-upload" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+              <path d="M12 16V4M12 4l-4 4M12 4l4 4" />
+              <path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3" />
+            </svg>
+            <h4>Drop resume.pdf here, or browse</h4>
+            <p>Max 10MB · PDF format</p>
+            <input type="file" id="resume-file" accept="application/pdf" class="hidden"
+              onchange="handleResumeSelected(this.files)">
+            <button class="btn btn-primary" type="button"
+              onclick="document.getElementById('resume-file').click()">Choose file</button>
+            <div id="resume-filechip"></div>
+          </div>
+          <div class="form-actions" id="resume-analyze-wrap" style="display:none;">
+            <button class="btn btn-primary" onclick="analyzeResume()" id="btn-analyze-resume">Analyze resume →</button>
+          </div>
+        </div>
+
+        <div class="card hidden" id="resume-results-card">
+          <div class="card-head">
+            <div>
+              <h3>Extracted profile</h3>
+              <p>Review and edit before this is added to your Digital Twin.</p>
+            </div><span class="tag-pill pill-ok">Extraction complete</span>
+          </div>
+          <div class="extract-grid">
+            <div class="extract-block">
+              <h5>Education</h5>
+              <ul class="mini-list" id="ex-education"></ul>
+            </div>
+            <div class="extract-block">
+              <h5>Skills</h5>
+              <div class="chip-row" id="ex-skills"></div>
+            </div>
+            <div class="extract-block">
+              <h5>Projects</h5>
+              <ul class="mini-list" id="ex-projects"></ul>
+            </div>
+            <div class="extract-block">
+              <h5>Certifications</h5>
+              <div class="chip-row" id="ex-certs"></div>
+            </div>
+            <div class="extract-block">
+              <h5>Internships / Experience</h5>
+              <ul class="mini-list" id="ex-exp"></ul>
+            </div>
+            <div class="extract-block">
+              <h5>Achievements</h5>
+              <ul class="mini-list" id="ex-achievements"></ul>
+            </div>
+          </div>
+          <div class="form-actions"><button class="btn btn-primary" onclick="goPage('quiz')">Continue to Technical test
+              →</button></div>
+        </div>
+      </section>
+
+      <!-- ---------------- CODING ---------------- -->
+      <section class="page" id="page-quiz">
+        <header class="page-head">
+          <div>
+            <h2>Technical Quiz</h2>
+            <p>Role and domain-specific knowledge assessment.</p>
+          </div>
+          <div class="tag-pill pill-off" id="quiz-status">Not attempted</div>
+        </header>
+        <div id="quiz-questions" style="display:flex;flex-direction:column;gap:20px;margin-bottom:30px;">
+          <div
+            style="padding:20px;background:var(--panel2);border-radius:12px;border:1px solid var(--line-soft);text-align:center;">
+            <p style="color:var(--ink-light);margin-bottom:15px;">A 10-question MCQ quiz will be generated based on your
+              profile.</p>
+            <button class="btn btn-primary" onclick="renderQuizPage()">Load Quiz</button>
+          </div>
+        </div>
+        <div class="form-actions">
+          <span></span>
+          <button class="btn btn-primary" id="btn-quiz-continue" onclick="goPage('coding')" disabled>Continue to Applied
+            Test →</button>
+        </div>
+      </section>
+
+      <section class="page" id="page-coding">
+        <div class="page-head">
+          <div class="eyebrow2">Step 3</div>
+          <h1 id="coding-title">Coding assessment</h1>
+          <p id="coding-desc">Three problems, executed against hidden test cases. In production this runs on Judge0 via
+            a Monaco-based editor; this preview simulates grading so you can see the scoring flow.</p>
+        </div>
+        <div class="card" id="coding-lang-card">
+          <div class="card-head">
+            <div>
+              <h3>Language</h3>
+              <p>Pick whichever language you're comfortable in — starter code updates to match. In production, Judge0
+                executes and grades all of them.</p>
+            </div>
+            <select class="select-inline" id="coding-lang-select" onchange="changeCodingLang(this.value)">
+              <option value="python">Python</option>
+              <option value="java">Java</option>
+              <option value="cpp">C++</option>
+              <option value="javascript">JavaScript</option>
+              <option value="c">C</option>
+            </select>
+          </div>
+        </div>
+        <div class="card">
+          <div id="coding-questions"></div>
+          <div class="form-actions">
+            <span class="tag-pill pill-off" id="coding-status">Not attempted</span>
+            <button class="btn btn-primary" onclick="goPage('interview')" id="btn-coding-continue" disabled>Continue to
+              interview →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---------------- INTERVIEW ---------------- -->
+      <section class="page" id="page-interview">
+        <div class="page-head">
+          <div class="eyebrow2">Step 4</div>
+          <h1>Communication &amp; interview assessment</h1>
+          <p>Record or upload a short answer to a mock interview question. In production audio is transcribed with
+            Whisper, scored on measurable features; this preview simulates that scoring.</p>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h3>Prompt</h3>
+              <p id="interview-question">"Tell me about a project where you solved a difficult technical problem."</p>
+            </div>
+          </div>
+
+          <div class="cri-tabs">
+            <button class="cri-tab active" data-itab="upload" onclick="switchInterviewTab('upload')">Upload
+              video</button>
+            <button class="cri-tab" data-itab="record" onclick="switchInterviewTab('record')">Record now</button>
+            <button class="cri-tab" data-itab="text" onclick="switchInterviewTab('text')">No camera? Type
+              instead</button>
+          </div>
+
+          <div class="subpage active" id="itab-upload">
+            <div class="dropzone" id="dropzone-video">
+              <svg class="ic-upload" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+                <path d="M4 5h13v10H8l-4 3z" />
+                <circle cx="18.5" cy="15.5" r="3.5" />
+              </svg>
+              <h4>Upload your response video</h4>
+              <p>MP4 / MOV · up to 2 minutes</p>
+              <input type="file" id="video-file" accept="video/*" class="hidden"
+                onchange="handleVideoSelected(this.files)">
+              <button class="btn btn-primary" type="button"
+                onclick="document.getElementById('video-file').click()">Choose video</button>
+              <div id="video-filechip"></div>
+            </div>
+            <div class="form-actions" id="video-analyze-wrap" style="display:none;">
+              <button class="btn btn-primary" onclick="analyzeInterview('video')" id="btn-analyze-video">Analyze
+                response →</button>
+            </div>
+          </div>
+
+          <div class="subpage" id="itab-record">
+            <div class="dropzone" id="dropzone-record">
+              <video id="record-preview"
+                style="width:100%;max-width:340px;border-radius:10px;background:#000;display:none;margin:0 auto 14px;"
+                autoplay muted playsinline></video>
+              <p style="font-size:12px;color:var(--muted-dim);margin-bottom:16px;">Uses your device camera + mic.
+                Nothing is uploaded anywhere in this preview.</p>
+              <button class="btn btn-primary" id="btn-start-record" onclick="startRecording()">Start recording</button>
+              <button class="btn btn-danger-outline hidden" id="btn-stop-record" onclick="stopRecording()">Stop
+                recording</button>
+            </div>
+            <div class="form-actions hidden" id="record-analyze-wrap">
+              <button class="btn btn-primary" onclick="analyzeInterview('media')" id="btn-analyze-record">Analyze
+                recording →</button>
+            </div>
+          </div>
+
+          <div class="subpage" id="itab-text">
+            <div class="field">
+              <label>Type your answer</label>
+              <textarea id="answer-text" rows="8" placeholder="Type your response to the prompt above..."></textarea>
+              <div class="field-hint">No camera or mic needed — clarity, structure, hedging and filler-word usage are
+                scored directly from what you type.</div>
+            </div>
+            <div class="form-actions">
+              <button class="btn btn-primary" onclick="analyzeInterview('text')" id="btn-analyze-text">Analyze answer
+                →</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card hidden" id="interview-results-card">
+          <div class="card-head" style="padding-bottom: 12px;">
+            <div>
+              <h3>Interview result</h3>
+              <p style="font-weight: 500;">Overall Score: <span id="interview-overall-score"
+                  style="color:var(--cyan)"></span>/100</p>
+            </div>
+          </div>
+          <hr style="border:0;border-top:1px solid var(--line-soft);margin:0 0 16px;">
+
+          <div id="interview-transcript-box" style="margin-bottom:20px;display:none;">
+            <h4 style="font-size:12px;font-weight:600;letter-spacing:.05em;margin-bottom:8px;color:var(--cyan);"
+              id="interview-transcript-label">YOUR ANSWER</h4>
+            <div id="interview-transcript-content"
+              style="font-size:14px;line-height:1.6;color:var(--ink);background:var(--panel2);padding:12px;border-radius:6px;border:1px solid var(--line-soft);">
+            </div>
+            <div id="interview-transcript-sublabel"
+              style="font-size:11px;color:var(--muted);margin-top:6px;display:none;"></div>
+          </div>
+          <hr style="border:0;border-top:1px solid var(--line-soft);margin:0 0 16px;">
+
+          <div class="card-head">
+            <div>
+              <h3 style="margin-bottom:6px;">Communication score</h3>
+              <p>Derived from transcript features (clarity, structure, filler words) and semantic relevance to the
+                question.</p>
+            </div>
+          </div>
+          <div id="interview-metrics"></div>
+          <div class="explain-box" id="interview-explain"></div>
+          <!-- Attempt history -->
+          <div id="interview-history-wrap" style="margin-top:18px;display:none;">
+            <h4 style="font-size:13px;font-weight:600;letter-spacing:.05em;margin-bottom:10px;">ATTEMPT HISTORY</h4>
+            <div id="interview-history-list"></div>
+            <div style="margin-top:10px;font-size:13px;color:var(--accent);">Best score: <b
+                id="interview-best-score">—</b></div>
+          </div>
+          <div class="form-actions" style="gap:12px;margin-top:18px;">
+            <button class="btn btn-secondary" onclick="tryInterviewAgain()" id="btn-try-again">↩ Try Again</button>
+            <button class="btn btn-primary" onclick="finishInterview()" id="btn-finish-interview">Finish Interview
+              →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---------------- CRI ---------------- -->
+      <section class="page" id="page-cri">
+        <div class="page-head">
+          <div class="eyebrow2">Step 5</div>
+          <h1>Career Readiness Index</h1>
+          <p id="cri-header-text">A transparent, weighted score with skill gaps, recommendations and a personalized
+            roadmap.</p>
+        </div>
+
+        <div id="cri-empty" class="card empty-state">
+          <h3>Not enough data yet</h3>
+          <p>Complete your profile, resume, technical assessment and interview assessment first — the CRI is calculated
+            from all four.</p>
+          <p id="cri-error-message" style="color:var(--danger); font-weight:bold; margin-top:10px; margin-bottom:15px;">
+          </p>
+          <button class="btn btn-primary" onclick="goPage('overview')">Back to overview</button>
+        </div>
+
+        <div id="cri-content" class="hidden">
+          <div class="cri-tabs">
+            <button class="cri-tab active" data-sub="score" onclick="switchCriTab('score')">Score &amp;
+              explainability</button>
+            <button class="cri-tab" data-sub="gaps" onclick="switchCriTab('gaps')">Skill gaps</button>
+            <button class="cri-tab" data-sub="recs" onclick="switchCriTab('recs')">Recommendations</button>
+            <button class="cri-tab" data-sub="roadmap" onclick="switchCriTab('roadmap')">Roadmap</button>
+          </div>
+
+          <div class="subpage active" id="sub-score">
+            <div class="card">
+              <div class="gauge-wrap" style="align-items: flex-start;">
+                <div style="flex-shrink:0;">
+                  <svg id="gauge-svg" width="200" height="200" viewBox="0 0 200 200"></svg>
+                </div>
+                <div style="display:flex; flex-direction:column; flex:1; min-width:240px;">
+                  <div class="gauge-legend" id="gauge-legend" style="flex:none;"></div>
+                  <div class="gauge-legend" id="benchmark-legend"
+                    style="flex:none; margin-top:24px; border-top:1px solid var(--line-soft); padding-top:24px;"></div>
+                </div>
+              </div>
+              <div class="form-actions" style="margin-top:8px;">
+                <button class="btn btn-ghost" onclick="snapshotToHistory('Manual checkpoint'); goPage('history')">📌
+                  Save this result to History</button>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h3>Why this score?</h3>
+                  <p>Explainability breakdown for your target role.</p>
+                </div>
+              </div>
+              <div class="strength-gap-grid">
+                <div class="sg-box sg-strength">
+                  <h5>✓ Strengths</h5>
+                  <ul class="sg-list" id="sg-strengths"></ul>
+                </div>
+                <div class="sg-box sg-gap">
+                  <h5>✗ Weaknesses</h5>
+                  <ul class="sg-list" id="sg-weaknesses"></ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="subpage" id="sub-gaps">
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h3>Skill gap analysis</h3>
+                  <p id="gaps-role-line"></p>
+                </div>
+              </div>
+              <div id="gaps-list"></div>
+            </div>
+          </div>
+
+          <div class="subpage" id="sub-recs">
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h3>Recommendation engine output</h3>
+                  <p>Prioritized by criticality of the underlying skill gap.</p>
+                </div>
+              </div>
+              <div id="recs-list"></div>
+            </div>
+          </div>
+
+          <div class="subpage" id="sub-roadmap">
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h3>Suggested 12-week learning roadmap</h3>
+                  <p>Sequenced progression aligned with your prioritized candidate actions.</p>
+                </div>
+              </div>
+              <div class="week-track" id="roadmap-track"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---------------- HISTORY ---------------- -->
+      <section class="page" id="page-history">
+        <div class="page-head">
+          <div class="eyebrow2">Progress log</div>
+          <h1>History</h1>
+          <p>Snapshots of your CRI over time — saved automatically whenever you change your target domain, or manually
+            from the CRI page. This is what shows your Digital Twin actually improving.</p>
+        </div>
+        <div class="card" id="history-card">
+          <div id="history-list"></div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    /* ============================================================
+       MOCK "BACKEND" NOTE
+       This is a self-contained frontend prototype. Resume parsing,
+       coding execution and video/speech analysis are simulated on
+       the client so the full product flow can be demoed end-to-end.
+       Wire the real pipeline (FastAPI + PyMuPDF/spaCy + LLM, Judge0,
+       Whisper) behind the functions marked MOCK below.
+       ============================================================ */
+
+    const DOMAINS = {
+      "Software Development": {
+        roles: ["Software Engineer", "Software Developer", "Application Developer"],
+        assessment: "coding",
+        skills: [["Java/Python", 5], ["DSA", 5], ["OOP", 4], ["DBMS", 4], ["SQL", 4], ["Git", 4], ["REST APIs", 3], ["System Design", 3], ["Communication", 3]]
+      },
+      "Full-Stack Development": {
+        roles: ["Full-Stack Developer", "Web Developer", "MERN Developer"],
+        assessment: "coding",
+        skills: [["JavaScript", 5], ["React", 4], ["Node.js", 4], ["HTML/CSS", 4], ["SQL", 3], ["REST APIs", 4], ["Git", 4], ["DSA", 3], ["Communication", 3]]
+      },
+      "Backend Development": {
+        roles: ["Backend Developer", "API Developer", "Java Developer"],
+        assessment: "coding",
+        skills: [["Java/Python/Node.js", 5], ["DSA", 4], ["DBMS", 5], ["SQL", 5], ["REST APIs", 5], ["System Design", 4], ["Git", 3], ["Communication", 3]]
+      },
+      "Frontend Development": {
+        roles: ["Frontend Developer", "UI Developer", "React Developer"],
+        assessment: "coding",
+        skills: [["JavaScript", 5], ["React", 5], ["HTML/CSS", 5], ["TypeScript", 3], ["Responsive Design", 4], ["Git", 3], ["DSA", 2], ["Communication", 3]]
+      },
+      "Data Analytics": {
+        roles: ["Data Analyst", "Business Analyst", "BI Analyst"],
+        assessment: "sql",
+        skills: [["SQL", 5], ["Excel", 4], ["Python", 4], ["Statistics", 5], ["Power BI", 4], ["Data Visualization", 4], ["Communication", 4]]
+      },
+      "Data Science": {
+        roles: ["Data Scientist", "Applied Scientist", "Data Science Associate"],
+        assessment: "coding",
+        skills: [["Python", 5], ["Statistics", 5], ["Machine Learning", 5], ["SQL", 4], ["Data Visualization", 4], ["Deep Learning", 3], ["Communication", 4]]
+      },
+      "AI / Machine Learning": {
+        roles: ["AI Engineer", "ML Engineer", "Machine Learning Associate"],
+        assessment: "coding",
+        skills: [["Python", 5], ["Machine Learning", 5], ["Deep Learning", 5], ["TensorFlow/PyTorch", 5], ["SQL", 3], ["DSA", 4], ["Docker", 3], ["Cloud", 3], ["Communication", 4]]
+      },
+      "Generative AI / NLP": {
+        roles: ["GenAI Engineer", "NLP Engineer", "LLM Engineer"],
+        assessment: "coding",
+        skills: [["Python", 5], ["NLP", 5], ["Transformers", 5], ["LLM APIs", 4], ["Prompt Engineering", 4], ["Deep Learning", 4], ["Vector Databases", 3], ["Communication", 4]]
+      },
+      "Data Engineering / Big Data": {
+        roles: ["Data Engineer", "Big Data Engineer", "ETL Developer"],
+        assessment: "sql",
+        skills: [["SQL", 5], ["Python", 4], ["ETL Pipelines", 5], ["Spark", 4], ["Data Warehousing", 4], ["Cloud", 3], ["Airflow", 3], ["Communication", 3]]
+      },
+      "Cloud Computing": {
+        roles: ["Cloud Engineer", "Cloud Developer", "Cloud Support Engineer"],
+        assessment: "quiz",
+        skills: [["AWS/Azure/GCP", 5], ["Networking Basics", 4], ["Linux", 4], ["IAM & Security", 4], ["Cloud Storage", 3], ["Scripting", 3], ["Communication", 4]]
+      },
+      "DevOps / SRE": {
+        roles: ["DevOps Engineer", "Site Reliability Engineer", "DevOps Associate"],
+        assessment: "quiz",
+        skills: [["CI/CD", 5], ["Docker", 5], ["Kubernetes", 4], ["Linux", 4], ["Scripting", 4], ["Cloud", 4], ["Monitoring Tools", 3], ["Communication", 3]]
+      },
+      "Cybersecurity": {
+        roles: ["Cybersecurity Analyst", "Security Engineer", "SOC Analyst"],
+        assessment: "quiz",
+        skills: [["Network Security", 5], ["SIEM Tools", 4], ["Vulnerability Assessment", 5], ["Linux", 3], ["Cryptography Basics", 3], ["Incident Response", 4], ["Communication", 4]]
+      },
+      "Testing / QA": {
+        roles: ["QA Engineer", "Automation Test Engineer", "SDET"],
+        assessment: "coding",
+        skills: [["Manual Testing", 4], ["Selenium/Automation", 5], ["Java/Python", 4], ["API Testing", 4], ["Test Case Design", 4], ["SQL", 3], ["Communication", 3]]
+      },
+      "Networking / Infrastructure": {
+        roles: ["Network Engineer", "System Engineer", "Infrastructure Engineer"],
+        assessment: "quiz",
+        skills: [["Networking Protocols", 5], ["Routing & Switching", 5], ["Linux/Windows Admin", 4], ["Cloud", 3], ["Security Basics", 3], ["Troubleshooting", 4], ["Communication", 3]]
+      },
+      "Consulting / Product / Business Technology": {
+        roles: ["Technology Consultant", "Product Analyst", "Business Consultant"],
+        assessment: "quiz",
+        skills: [["Business Analysis", 5], ["SQL", 3], ["Communication", 5], ["Stakeholder Management", 4], ["Problem Solving", 5], ["Presentation Skills", 4], ["Product Sense", 3]]
+      }
+    };
+    const ASSESSMENT_LABEL = { coding: "DSA-style coding round", sql: "SQL assessment", quiz: "technical MCQ quiz" };
+
+    // State 
+    const API_BASE_URL = "http://127.0.0.1:8000/api/v1";
+
+    function getReadableErrorMessage(errorData, fallback = "Something went wrong. Please try again.") {
+      if (!errorData) return fallback;
+      if (typeof errorData === "string") return errorData;
+      if (Array.isArray(errorData)) {
+        return errorData
+          .map(item => getReadableErrorMessage(item, ""))
+          .filter(Boolean)
+          .join(", ") || fallback;
+      }
+      if (typeof errorData === "object") {
+        if (Array.isArray(errorData.detail)) {
+          return errorData.detail.map(item => {
+            if (typeof item === "string") return item;
+            if (item && typeof item === "object") {
+              const message = item.msg || item.message;
+              const location = Array.isArray(item.loc) ? item.loc.filter(Boolean).join(" → ") : "";
+              if (message && location) return `${location}: ${message}`;
+              return message || JSON.stringify(item);
+            }
+            return String(item);
+          }).join(", ");
+        }
+        if (typeof errorData.detail === "string") return errorData.detail;
+        if (typeof errorData.message === "string") return errorData.message;
+        if (typeof errorData.error === "string") return errorData.error;
+        if (errorData.error && typeof errorData.error === "object") return getReadableErrorMessage(errorData.error, fallback);
+        try { return JSON.stringify(errorData); } catch { return fallback; }
+      }
+      return String(errorData);
+    }
+
+    async function apiFetch(url, options = {}) {
+      const token = sessionStorage.getItem('access_token');
+      const headers = new Headers(options.headers || {});
+
+      if (token && !headers.has('Authorization')) {
+        headers.set('Authorization', `Bearer ${token}`);
+      }
+      options.headers = headers;
+
+      let response;
+      try {
+        response = await fetch(url, options);
+      } catch (e) {
+        throw new Error("Unable to connect to the server. Please make sure the backend is running.");
+      }
+      let data;
+      const contentType = response.headers.get("content-type") || "";
+      if (contentType.includes("application/json")) {
+        try { data = await response.json(); } catch { data = null; }
+      } else {
+        try { data = await response.text(); } catch { data = null; }
+      }
+      if (!response.ok) {
+        let fallback = `Request failed (${response.status})`;
+        if (response.status === 401) fallback = "Invalid email or password.";
+        if (response.status >= 500) fallback = "Login failed. Please try again.";
+        const message = getReadableErrorMessage(data, fallback);
+        const err = new Error(message);
+        err.status = response.status;
+        err.data = data;
+        throw err;
+      }
+      return data;
+    }
+
+    let session = null;
+    let twin = {
+      profile: null,
+      resume: null,
+      quiz: null,
+      coding: null,
+      interview: null
+    };
+
+    document.addEventListener("DOMContentLoaded", async () => {
+      const token = sessionStorage.getItem("access_token");
+      if (token) {
+        try {
+          const user = await apiFetch(API_BASE_URL + "/auth/me", { headers: { "Authorization": "Bearer " + token } });
+          enterApp(user.name);
+        } catch (err) { sessionStorage.removeItem("access_token"); console.error(err); }
+      }
+    });
+
+    //  View switching 
+    function showView(id) {
+      document.getElementById('view-landing').classList.add('hidden');
+      document.getElementById('view-auth').classList.add('hidden');
+      document.getElementById('view-app').classList.add('hidden');
+      document.getElementById('view-' + id).classList.remove('hidden');
+      window.scrollTo(0, 0);
+    }
+    function openAuth(mode) { showView('auth'); switchAuthTab(mode); }
+    function switchAuthTab(mode) {
+      document.getElementById('tab-signup').classList.toggle('active', mode === 'signup');
+      document.getElementById('tab-login').classList.toggle('active', mode === 'login');
+      document.getElementById('form-signup').classList.toggle('hidden', mode !== 'signup');
+      document.getElementById('form-login').classList.toggle('hidden', mode !== 'login');
+      document.getElementById('auth-error').classList.add('hidden');
+    }
+    function showAuthError(msg) {
+      const el = document.getElementById('auth-error');
+      el.textContent = msg; el.classList.remove('hidden');
+    }
+    async function handleSignup(e) {
+      e.preventDefault();
+      const name = document.getElementById('su-name').value.trim();
+      const email = document.getElementById('su-email').value.trim().toLowerCase();
+      const password = document.getElementById('su-password').value;
+      const btn = document.querySelector('#form-signup button[type="submit"]');
+      const originalText = btn.textContent;
+
+      btn.disabled = true;
+      btn.textContent = "Signing up...";
+
+      try {
+        await apiFetch(API_BASE_URL + "/auth/register", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name, email, password })
+        });
+
+        // On success, transition to login
+        switchAuthTab('login');
+        document.getElementById('li-email').value = email;
+        showAuthError('Account created successfully! Please log in.');
+        // Change error styling to success momentarily
+        const el = document.getElementById('auth-error');
+        el.style.backgroundColor = 'var(--cyan-dim)';
+        el.style.borderColor = 'var(--cyan)';
+        el.style.color = 'var(--cyan)';
+        setTimeout(() => {
+          el.style.backgroundColor = '';
+          el.style.borderColor = '';
+          el.style.color = '';
+        }, 5000);
+
+      } catch (err) {
+        showAuthError(err.message || 'Network error. Please try again.');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = originalText;
+      }
+      return false;
+    }
+
+    async function handleLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('li-email').value.trim().toLowerCase();
+      const password = document.getElementById('li-password').value;
+      const btn = document.querySelector('#form-login button[type="submit"]');
+      const originalText = btn.textContent;
+
+      btn.disabled = true;
+      btn.textContent = "Logging in...";
+
+      try {
+        // Reset state before login to prevent leakage from previous sessions without page refresh
+        twin = { profile: null, resume: null, quiz: null, coding: null, interview: null };
+
+        const params = new URLSearchParams();
+        params.append('username', email);
+        params.append('password', password);
+
+        const data = await apiFetch(API_BASE_URL + "/auth/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: params
+        });
+
+        sessionStorage.setItem("access_token", data.access_token);
+
+        // Fetch user details (apiFetch now injects token)
+        const user = await apiFetch(API_BASE_URL + "/auth/me");
+
+        enterApp(user.name);
+      } catch (err) {
+        let msg = err.message || 'Login failed. Please try again.';
+        if (err.status === 401) msg = "Invalid email or password.";
+        showAuthError(msg);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = originalText;
+      }
+      return false;
+    }
+
+    function logout() {
+      sessionStorage.removeItem("access_token");
+      session = null;
+      twin = { profile: null, resume: null, quiz: null, coding: null, interview: null };
+      history = [];
+      window.location.reload();
+    }
+    async function loadProfile() {
+      const token = sessionStorage.getItem("access_token");
+      if (!token) return;
+      try {
+        try {
+          const data = await apiFetch(API_BASE_URL + "/profile", {
+            headers: { "Authorization": "Bearer " + token }
+          });
+          const userName = document.getElementById('side-name').textContent;
+          twin.profile = {
+            name: userName,
+            degree: data.degree,
+            branch: data.branch,
+            cgpa: data.cgpa,
+            gradYear: data.graduation_year,
+            domain: data.target_domain,
+            role: data.target_role
+          };
+          document.getElementById('side-role').textContent = data.target_role || 'Not set';
+        } catch (err) {
+          if (err.status === 404) {
+            twin.profile = null;
+            document.getElementById('side-role').textContent = 'Not set';
+          } else {
+            throw err;
+          }
+        }
+      } catch (err) {
+        console.error("Profile load error:", err);
+      }
+    }
+
+    async function enterApp(name) {
+      document.getElementById('side-name').textContent = name;
+      document.getElementById('side-avatar').textContent = name.trim().charAt(0).toUpperCase() || '?';
+      document.getElementById('overview-hello').textContent = 'Welcome back, ' + name.split(' ')[0];
+      document.getElementById('p-name').value = name;
+
+      const token = sessionStorage.getItem("access_token");
+      if (token) {
+        try {
+          // Fresh login starts a new cycle cleanly from target domain selection
+          await apiFetch(API_BASE_URL + "/profile/reset-cycle", {
+            method: "POST",
+            headers: { "Authorization": "Bearer " + token }
+          });
+        } catch (e) {
+          console.warn("Could not reset cycle on login:", e);
+        }
+      }
+
+      await loadProfile();
+      if (twin.profile) {
+        twin.profile.domain = null;
+        twin.profile.role = null;
+      }
+      resetDownstreamProgress();
+
+      populateDomainSelect();
+      showView('app');
+      goPage('profile');
+      refreshSidebarBadges();
+    }
+
+
+    async function loadAssessmentStatus() {
+      const token = sessionStorage.getItem("access_token");
+      if (!token) return;
+      try {
+        const statusData = await apiFetch(API_BASE_URL + "/assessments/status", {
+          headers: { "Authorization": "Bearer " + token }
+        });
+        if (statusData.quiz_score !== null) {
+          twin.quiz = { score: statusData.quiz_score };
+        }
+        if (statusData.coding_score !== null) {
+          twin.coding = { score: statusData.coding_score };
+        }
+
+        // For interview, load history
+        const interviewData = await apiFetch(API_BASE_URL + "/assessments/interview/history", {
+          headers: { "Authorization": "Bearer " + token }
+        });
+        const allAttempts = [...(interviewData.attempts || []), ...(interviewData.historical_attempts || [])];
+        if (allAttempts.length > 0) {
+          const best = Math.max(...allAttempts.map(a => a.score));
+          twin.interview = { score: best, avg: best };
+        }
+        // Silently fetch CRI to populate sidebar CRI badge
+        fetchCRI();
+      } catch (err) {
+        console.error("Assessments status load error:", err);
+      }
+    }
+
+    async function loadResumes() {
+      const token = sessionStorage.getItem("access_token");
+      if (!token) return;
+      try {
+        const data = await apiFetch(API_BASE_URL + "/resumes", {
+          headers: { "Authorization": "Bearer " + token }
+        });
+        if (data && data.length > 0) {
+          data.sort((a, b) => new Date(b.uploaded_at) - new Date(a.uploaded_at));
+          populateResumeFromBackend(data[0]);
+        }
+      } catch (err) {
+        console.error("Resumes load error:", err);
+      }
+    }
+
+    function goPage(id) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.side-link').forEach(l => l.classList.remove('active'));
+      document.getElementById('page-' + id).classList.add('active');
+      const link = document.querySelector('.side-link[data-page="' + id + '"]');
+      if (link) link.classList.add('active');
+      if (id === 'overview') renderOverview();
+      if (id === 'cri') renderCRI();
+      if (id === 'profile') prefillProfile();
+      if (id === 'quiz') renderQuizPage();
+      if (id === 'coding') renderAssessmentPage();
+      if (id === 'interview') loadInterviewQuestions();
+      if (id === 'history') renderHistory();
+      window.scrollTo(0, 0);
+      return false;
+    }
+
+
+    let domainChangeGuard = false;
+    let history = [];
+
+    function populateDomainSelect() {
+      const ds = document.getElementById('p-domain');
+      const currentVal = ds.value;
+      ds.innerHTML = '<option value="">Select domain</option>' + Object.keys(DOMAINS).map(d => `<option value="${d}">${d}</option>`).join('');
+      if (currentVal) ds.value = currentVal;
+    }
+
+    function populateRolesForDomain(domain) {
+      const roleSel = document.getElementById('p-role');
+      const currentVal = roleSel.value;
+      roleSel.innerHTML = '';
+
+      const defaultOpt = document.createElement('option');
+      defaultOpt.value = "";
+      defaultOpt.textContent = "Select role";
+      roleSel.appendChild(defaultOpt);
+
+      if (domain && DOMAINS[domain]) {
+        DOMAINS[domain].roles.forEach(r => {
+          const opt = document.createElement('option');
+          opt.value = r;
+          opt.textContent = r;
+          roleSel.appendChild(opt);
+        });
+      } else {
+        Object.keys(DOMAINS).forEach(d => {
+          const group = document.createElement('optgroup');
+          group.label = d;
+          DOMAINS[d].roles.forEach(r => {
+            const opt = document.createElement('option');
+            opt.value = r;
+            opt.textContent = r;
+            opt.dataset.domain = d;
+            group.appendChild(opt);
+          });
+          roleSel.appendChild(group);
+        });
+      }
+
+      let found = false;
+      for (let i = 0; i < roleSel.options.length; i++) {
+        if (roleSel.options[i].value === currentVal) {
+          found = true; break;
+        }
+      }
+      if (found) { roleSel.value = currentVal; }
+      else { roleSel.value = ""; }
+
+      roleSel.onchange = onRoleChange;
+    }
+
+    function onRoleChange() {
+      const roleSel = document.getElementById('p-role');
+      const domainSel = document.getElementById('p-domain');
+      const role = roleSel.value;
+      if (role) {
+        for (const [d, data] of Object.entries(DOMAINS)) {
+          if (data.roles.includes(role)) {
+            if (domainSel.value !== d) {
+              domainSel.value = d;
+              onDomainChange(true);
+            }
+            break;
+          }
+        }
+      }
+      updateRoleHint();
+    }
+    function updateRoleHint() {
+      const domain = document.getElementById('p-domain').value;
+      const hint = document.getElementById('role-hint');
+      if (!domain || !DOMAINS[domain]) { hint.textContent = ''; return; }
+      const d = DOMAINS[domain];
+      hint.textContent = `Assessed via a ${ASSESSMENT_LABEL[d.assessment]}. Key skills evaluated: ${d.skills.map(s => s[0]).join(', ')}`;
+    }
+
+
+    function onDomainChange(preserveRole = false) {
+      const domainSel = document.getElementById('p-domain');
+      const newDomain = domainSel.value;
+      const roleSel = document.getElementById('p-role');
+
+      if (!domainChangeGuard && twin.profile && twin.profile.domain && newDomain && newDomain !== twin.profile.domain) {
+        const hasProgress = !!(twin.resume || twin.quiz || twin.coding || twin.interview);
+        if (hasProgress) {
+          const ok = confirm(
+            `Changing your target domain changes the skills you're evaluated on and the assessment type (coding / SQL / quiz).\n\n` +
+            `This will reset your Resume, Coding/SQL/Quiz, Interview and CRI progress for this cycle. Your previous result will be saved to History.\n\n` +
+            `Continue?`
+          );
+          if (!ok) {
+            domainSel.value = twin.profile.domain;
+            populateRolesForDomain(twin.profile.domain);
+            document.getElementById('p-role').value = twin.profile.role;
+            updateRoleHint();
+            return;
+          }
+          snapshotToHistory('Target domain changed: ' + twin.profile.domain + ' → ' + newDomain);
+          resetDownstreamProgress();
+        }
+      }
+
+      const currentRole = roleSel.value;
+      populateRolesForDomain(newDomain);
+
+      // If role is invalid for new domain, clear it
+      if (!preserveRole) {
+        if (newDomain && DOMAINS[newDomain] && !DOMAINS[newDomain].roles.includes(currentRole)) {
+          roleSel.value = "";
+        } else {
+          roleSel.value = currentRole;
+        }
+      }
+
+      updateRoleHint();
+    }
+
+    async function resetProcess() {
+      if (!confirm("Are you sure you want to reset your progress and start a new assessment cycle? Your basic profile will be kept, but your target domain and role will be cleared. Past scores will be saved in History.")) return;
+
+      const token = sessionStorage.getItem("access_token");
+      if (!token) return;
+
+      try {
+        const data = await apiFetch(API_BASE_URL + "/profile/reset-cycle", {
+          method: "POST",
+          headers: { "Authorization": "Bearer " + token }
+        });
+
+        // Update local twin
+        if (twin.profile) {
+          twin.profile.domain = null;
+          twin.profile.role = null;
+        }
+
+        // Reset DOM state
+        resetDownstreamProgress();
+
+        alert("Process reset successfully. Please select a new target domain to begin a new cycle.");
+        goPage('profile');
+
+      } catch (err) {
+        alert("Failed to reset process: " + (err.message || "Network error"));
+      }
+    }
+
+
+    function resetDownstreamProgress() {
+      twin.resume = null;
+      twin.quiz = null;
+      twin.coding = null;
+      twin.interview = null;
+      lastAssessmentType = null;
+      codingResults = [];
+      sqlResults = [];
+      resumeFile = null;
+      videoFile = null;
+      const rc = document.getElementById('resume-results-card'); if (rc) rc.classList.add('hidden');
+      const rf = document.getElementById('resume-filechip'); if (rf) rf.innerHTML = '';
+      const raw = document.getElementById('resume-analyze-wrap'); if (raw) raw.style.display = 'none';
+      const ic = document.getElementById('interview-results-card'); if (ic) ic.classList.add('hidden');
+      const vf = document.getElementById('video-filechip'); if (vf) vf.innerHTML = '';
+      const vaw = document.getElementById('video-analyze-wrap'); if (vaw) vaw.style.display = 'none';
+      const at = document.getElementById('answer-text'); if (at) at.value = '';
+      const cs = document.getElementById('coding-status'); if (cs) { cs.className = 'tag-pill pill-off'; cs.textContent = 'Not attempted'; }
+      const cc = document.getElementById('btn-coding-continue'); if (cc) cc.disabled = true;
+      refreshSidebarBadges();
+    }
+
+
+    function snapshotToHistory(reason) {
+      const cri = computeCRIObject();
+      if (!cri || !twin.profile) return;
+      history.unshift({
+        ts: new Date(),
+        domain: twin.profile.domain,
+        role: twin.profile.role,
+        assessmentType: getAssessmentType(),
+        reason: reason || 'Checkpoint',
+        total: cri.total, T: cri.T, R: cri.R, C: cri.C, I: cri.I, P: cri.P
+      });
+    }
+    async function renderHistory() {
+      const wrap = document.getElementById('history-list');
+      if (!wrap) return;
+
+      const token = sessionStorage.getItem("access_token");
+      if (!token) return;
+
+      let backendHistory = [];
+      try {
+        const res = await fetch(API_BASE_URL + "/cri/history", {
+          headers: { "Authorization": "Bearer " + token }
+        });
+        if (res.ok) {
+          backendHistory = await res.json();
+        }
+      } catch (err) {
+        console.error("Failed to load history", err);
+      }
+
+      if (backendHistory.length === 0) {
+        wrap.innerHTML = `<div class="empty-state">
+      <h3>No history yet</h3>
+      <p>Once you complete a full assessment cycle, your CRI will be automatically saved here so you can track improvement over time.</p>
+    </div>`;
+        return;
+      }
+
+      const typeLabel = { coding: 'Coding', sql: 'SQL', quiz: 'Quiz' };
+      wrap.innerHTML = backendHistory.map(h => {
+        const ts = new Date(h.created_at);
+        return `
+    <div class="q-card">
+      <div class="q-card-top">
+        <span class="q-title">${h.target_domain} — ${h.target_role}</span>
+        <span class="tag-pill pill-off">${ts.toLocaleDateString()} · ${ts.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
+      </div>
+      <div class="q-desc">Automatically saved CRI snapshot.</div>
+      <div class="gauge-legend" style="margin-top:6px;">
+        <div class="legend-row"><span class="legend-label" style="font-weight:600;color:var(--ink);">Career Readiness Index</span><span class="legend-val mono" style="font-size:18px;color:var(--cyan);">${Math.round(h.cri_score)}</span></div>
+        <div class="legend-row"><span class="legend-swatch" style="background:#45D8C0"></span><span class="legend-label">Technical</span><span class="legend-val mono">${Math.round(h.technical_score)}</span></div>
+        <div class="legend-row"><span class="legend-swatch" style="background:#F2A93B"></span><span class="legend-label">Resume</span><span class="legend-val mono">${Math.round(h.resume_score)}</span></div>
+        <div class="legend-row"><span class="legend-swatch" style="background:#7C9CF2"></span><span class="legend-label">Coding</span><span class="legend-val mono">${Math.round(h.assessment_score)}</span></div>
+        <div class="legend-row"><span class="legend-swatch" style="background:#F2545B"></span><span class="legend-label">Communication</span><span class="legend-val mono">${Math.round(h.communication_score)}</span></div>
+        <div class="legend-row"><span class="legend-swatch" style="background:#C77DF2"></span><span class="legend-label">Projects/Certs</span><span class="legend-val mono">${Math.round(h.project_certification_score)}</span></div>
+      </div>
+    </div>
+  `}).join('');
+    }
+
+    function prefillProfile() {
+      const btn = document.getElementById('btn-save-profile');
+      if (!twin.profile) { btn.textContent = 'Save profile & continue →'; populateRolesForDomain(''); return; }
+      domainChangeGuard = true;
+      document.getElementById('p-name').value = twin.profile.name;
+      document.getElementById('p-degree').value = twin.profile.degree;
+      document.getElementById('p-branch').value = twin.profile.branch;
+      document.getElementById('p-cgpa').value = twin.profile.cgpa;
+      document.getElementById('p-gradyear').value = twin.profile.gradYear;
+      document.getElementById('p-domain').value = twin.profile.domain;
+      populateRolesForDomain(twin.profile.domain);
+      document.getElementById('p-role').value = twin.profile.role;
+      updateRoleHint();
+      domainChangeGuard = false;
+      btn.textContent = 'Save changes';
+    }
+    async function saveProfile(e) {
+      e.preventDefault();
+      const wasEditing = !!twin.profile;
+      const btn = document.getElementById('btn-save-profile');
+
+      const degree = document.getElementById('p-degree').value.trim();
+      const branch = document.getElementById('p-branch').value.trim();
+      const cgpaRaw = document.getElementById('p-cgpa').value;
+      const gradYearRaw = document.getElementById('p-gradyear').value;
+      const domain = document.getElementById('p-domain').value;
+      const role = document.getElementById('p-role').value;
+
+      if (!degree || !branch || !cgpaRaw || !gradYearRaw || !domain || !role) {
+        alert("Please fill in all required fields.");
+        return false;
+      }
+
+      const cgpa = parseFloat(cgpaRaw);
+      if (isNaN(cgpa) || cgpa < 0 || cgpa > 10) {
+        alert("Please enter a valid CGPA between 0 and 10.");
+        return false;
+      }
+
+      const gradYear = parseInt(gradYearRaw, 10);
+      if (isNaN(gradYear) || gradYear < 1970 || gradYear > 2100) {
+        alert("Please enter a valid graduation year.");
+        return false;
+      }
+
+      const payload = {
+        degree: degree,
+        branch: branch,
+        cgpa: cgpa,
+        graduation_year: gradYear,
+        target_domain: domain,
+        target_role: role
+      };
+
+      const token = sessionStorage.getItem("access_token");
+      if (!token) return false;
+
+      btn.disabled = true;
+      const originalText = btn.textContent;
+      btn.textContent = 'Saving...';
+
+      try {
+        const data = await apiFetch(API_BASE_URL + "/profile", {
+          method: wasEditing ? "PUT" : "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": "Bearer " + token
+          },
+          body: JSON.stringify(payload)
+        });
+
+        twin.profile = {
+          name: document.getElementById('p-name').value.trim(),
+          degree: data.degree,
+          branch: data.branch,
+          cgpa: data.cgpa,
+          gradYear: data.graduation_year,
+          domain: data.target_domain,
+          role: data.target_role
+        };
+        document.getElementById('side-role').textContent = data.target_role;
+        refreshSidebarBadges();
+        goPage(wasEditing ? 'overview' : 'resume');
+      } catch (err) {
+        console.error(err);
+        alert(err.message || "Network error. Could not save profile.");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = originalText;
+      }
+
+      return false;
+    }
+
+    //  Resume upload + MOCK extraction
+    let resumeFile = null;
+    function handleResumeSelected(files) {
+      if (!files.length) return;
+      resumeFile = files[0];
+
+      if (resumeFile.type !== "application/pdf") {
+        alert("Please select a PDF file.");
+        resumeFile = null;
+        return;
+      }
+
+      document.getElementById('resume-filechip').innerHTML =
+        `<div class="file-chip"><span class="dot"></span>${resumeFile.name} · ${(resumeFile.size / 1024).toFixed(0)} KB</div>`;
+      document.getElementById('resume-analyze-wrap').style.display = 'flex';
+      document.getElementById('resume-results-card').classList.add('hidden');
+    }
+
+    async function analyzeResume() {
+      if (!resumeFile) return;
+      const btn = document.getElementById('btn-analyze-resume');
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner"></span>Uploading & Parsing...';
+
+      const token = sessionStorage.getItem("access_token");
+      const formData = new FormData();
+      formData.append("file", resumeFile);
+
+      try {
+        const data = await apiFetch(API_BASE_URL + "/resumes/upload", {
+          method: "POST",
+          headers: { "Authorization": "Bearer " + token },
+          body: formData
+        });
+
+        populateResumeFromBackend(data);
+        btn.textContent = 'Upload another resume';
+      } catch (err) {
+        console.error(err);
+        alert(err.message || "Network error.");
+        btn.textContent = 'Retry upload';
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function populateResumeFromBackend(data) {
+      const p = data.parsed_data;
+      if (!p) return;
+
+      twin.resume = {
+        mlScore: data.ml_resume_score !== null ? Math.round(data.ml_resume_score) : null,
+        pScore: data.p_score !== null ? Math.round(data.p_score) : null,
+        education: p.education || [],
+        skills: p.skills || [],
+        projects: p.projects || [],
+        certifications: p.certifications || [],
+        experience: p.experience || [],
+        achievements: p.achievements || []
+      };
+
+      twin.resume.education.push(`Statistics: ${p.word_count || 0} words, ${p.character_count || 0} characters.`);
+
+      const mlScoreStr = data.ml_resume_score !== null ? Math.round(data.ml_resume_score) + "/100" : "Not computed";
+      const pScoreStr = data.p_score !== null ? Math.round(data.p_score) + "/100" : "Not computed";
+
+      twin.resume.education.push(`<strong>Resume Quality (R):</strong> <span style="color:var(--cyan)">${mlScoreStr}</span>`);
+      if (data.r_breakdown && data.r_breakdown.length) {
+        twin.resume.education.push(`<div style="margin-left: 10px; font-size: 0.9em; color: var(--muted); border-left: 2px solid var(--border); padding-left: 8px;">` + data.r_breakdown.join('<br>') + `</div>`);
+      }
+
+      twin.resume.education.push(`<strong>Projects/Certs Relevance (P):</strong> <span style="color:var(--cyan)">${pScoreStr}</span>`);
+      if (data.p_breakdown && data.p_breakdown.length) {
+        twin.resume.education.push(`<div style="margin-left: 10px; font-size: 0.9em; color: var(--muted); border-left: 2px solid var(--border); padding-left: 8px;">` + data.p_breakdown.join('<br>') + `</div>`);
+      }
+
+      document.getElementById('resume-filechip').innerHTML =
+        `<div class="file-chip"><span class="dot"></span>${data.file_name}</div>`;
+      document.getElementById('resume-analyze-wrap').style.display = 'none';
+
+      renderExtraction();
+      refreshSidebarBadges();
+    }
+
+    function renderExtraction() {
+      const r = twin.resume;
+      document.getElementById('resume-results-card').classList.remove('hidden');
+
+      const safeMap = (arr, fn, emptyMsg) => (arr && arr.length) ? arr.map(fn).join('') : `<li><span style="color:#888">${emptyMsg}</span></li>`;
+
+      document.getElementById('ex-education').innerHTML = safeMap(r.education, e => `<li>${e}</li>`, 'No education data extracted.');
+      document.getElementById('ex-skills').innerHTML = (r.skills && r.skills.length) ? r.skills.map(s => `<span class="chip">${s}</span>`).join('') : '<span style="color:#888">No skills extracted.</span>';
+
+
+      const projHeading = document.getElementById('ex-projects').parentElement.querySelector('h5');
+      if (r.projects && r.projects.length) {
+        projHeading.innerHTML = `PROJECTS DETECTED — ${r.projects.length}`;
+        document.getElementById('ex-projects').innerHTML = r.projects.map((p, idx) => {
+          const tech = (p.technologies && p.technologies.length) ? `<br><small style="color:#aaa">Technologies: ${p.technologies.join(', ')}</small>` : '';
+          const desc = p.description ? `<br><small style="color:#888">Description: ${p.description}</small>` : '';
+          return `<li style="margin-bottom: 8px;"><b>${idx + 1}. ${p.name}</b>${tech}${desc}</li>`;
+        }).join('');
+      } else {
+        projHeading.innerHTML = `Projects`;
+        document.getElementById('ex-projects').innerHTML = '<li><span style="color:#888">No projects extracted.</span></li>';
+      }
+
+
+      document.getElementById('ex-certs').innerHTML = safeMap(r.certifications, c => {
+        const meta = [c.issuer, c.date].filter(Boolean).join(' | ');
+        return `<li><b>${c.name}</b>${meta ? ' — ' + meta : ''}</li>`;
+      }, 'No certifications extracted.');
+
+      document.getElementById('ex-exp').innerHTML = safeMap(r.experience, e => {
+        const meta = [e.company, e.duration].filter(Boolean).join(' | ');
+        const desc = e.description ? `<br><small style="color:#aaa">${e.description}</small>` : '';
+        return `<li><b>${e.title}</b>${meta ? ' — ' + meta : ''}${desc}</li>`;
+      }, 'No experience extracted.');
+
+      document.getElementById('ex-achievements').innerHTML = safeMap(r.achievements, a => `<li>${a}</li>`, 'No achievements extracted.');
+    }
+
+    // Technical assessment: 
+    function getAssessmentType() {
+      const domain = twin.profile ? twin.profile.domain : null;
+      let type = (DOMAINS[domain] && DOMAINS[domain].assessment) || 'coding';
+      return type;
+    }
+
+    const CODING_QUESTIONS = [
+      {
+        title: "Two Sum", diff: "Easy", desc: "Return indices of the two numbers that add up to a target value.", stubs: {
+          python: "def two_sum(nums, target):\n    # your code here\n    pass",
+          java: "class Solution {\n    public int[] twoSum(int[] nums, int target) {\n        // your code here\n    }\n}",
+          cpp: "vector<int> twoSum(vector<int>& nums, int target) {\n    // your code here\n}",
+          javascript: "function twoSum(nums, target) {\n  // your code here\n}",
+          c: "int* twoSum(int* nums, int numsSize, int target, int* returnSize) {\n    // your code here\n}"
+        }
+      },
+      {
+        title: "Longest Substring Without Repeats", diff: "Medium", desc: "Find the length of the longest substring without repeating characters.", stubs: {
+          python: "def longest_unique_substring(s):\n    # your code here\n    pass",
+          java: "class Solution {\n    public int lengthOfLongestSubstring(String s) {\n        // your code here\n    }\n}",
+          cpp: "int lengthOfLongestSubstring(string s) {\n    // your code here\n}",
+          javascript: "function longestUniqueSubstring(s) {\n  // your code here\n}",
+          c: "int lengthOfLongestSubstring(char* s) {\n    // your code here\n}"
+        }
+      },
+      {
+        title: "Merge Intervals", diff: "Hard", desc: "Merge all overlapping intervals in a list.", stubs: {
+          python: "def merge_intervals(intervals):\n    # your code here\n    pass",
+          java: "class Solution {\n    public int[][] merge(int[][] intervals) {\n        // your code here\n    }\n}",
+          cpp: "vector<vector<int>> merge(vector<vector<int>>& intervals) {\n    // your code here\n}",
+          javascript: "function mergeIntervals(intervals) {\n  // your code here\n}",
+          c: "int** merge(int** intervals, int intervalsSize, int* intervalsColSize, int* returnSize, int** returnColumnSizes) {\n    // your code here\n}"
+        }
+      }
+    ];
+
+    let SQL_QUESTIONS = [];
+
+
+    let codingResults = [];
+    let sqlResults = [];
+    let quizAnswered = false;
+    let codingLang = 'python';
+    let lastAssessmentType = null;
+
+
+    function renderQuizPage() {
+      if (!twin.quiz) {
+        document.getElementById('quiz-status').className = 'tag-pill pill-off';
+        document.getElementById('quiz-status').textContent = 'Not attempted';
+        document.getElementById('btn-quiz-continue').disabled = true;
+        fetchQuizQuestions().then(() => renderQuizQuestions());
+      } else {
+        document.getElementById('quiz-status').className = 'tag-pill pill-ok';
+        document.getElementById('quiz-status').textContent = 'Quiz score: ' + twin.quiz.score + '%';
+        document.getElementById('btn-quiz-continue').disabled = false;
+        if (SERVER_QUIZ_QUESTIONS.length === 0) {
+          fetchQuizQuestions().then(() => renderQuizQuestions());
+        } else {
+          renderQuizQuestions();
+        }
+      }
+    }
+
+    function renderAssessmentPage() {
+      const type = getAssessmentType();
+      const title = document.getElementById('coding-title');
+      const desc = document.getElementById('coding-desc');
+      const langCard = document.getElementById('coding-lang-card');
+
+
+      if (type !== lastAssessmentType) {
+        codingResults = [];
+        sqlResults = [];
+        document.getElementById('coding-status').className = 'tag-pill pill-off';
+        document.getElementById('coding-status').textContent = 'Not attempted';
+        document.getElementById('btn-coding-continue').disabled = true;
+        twin.coding = null;
+        lastAssessmentType = type;
+      }
+
+      langCard.classList.toggle('hidden', type !== 'coding');
+      const sideLbl = document.getElementById('side-coding-label');
+      if (sideLbl) sideLbl.textContent = { coding: 'Coding Test', sql: 'SQL Test', quiz: 'Applied Test' }[type] || 'Applied Test';
+      if (type === 'sql') {
+        title.textContent = 'SQL assessment';
+        desc.textContent = "This domain is evaluated on SQL, not DSA-style coding. Three queries against sample schemas — in production these run against a real sandboxed database, not hidden test cases.";
+        fetchSqlQuestions().then(() => renderSqlQuestions());
+      } else if (type === 'quiz') {
+        title.textContent = 'Applied Scenario Quiz';
+        desc.textContent = "This domain is evaluated through applied technical scenarios and architectural problem solving rather than DSA code problems.";
+        fetchAppliedQuizQuestions().then(() => renderAppliedQuizQuestions());
+      } else {
+        title.textContent = 'Coding assessment';
+        desc.textContent = 'Three problems, executed against hidden test cases. In production this runs on Judge0 via a Monaco-based editor; this preview simulates grading so you can see the scoring flow.';
+        renderCodingQuestions();
+      }
+    }
+
+    let APPLIED_QUIZ_QUESTIONS = [];
+    async function fetchAppliedQuizQuestions() {
+      if (APPLIED_QUIZ_QUESTIONS.length > 0) return;
+      const token = sessionStorage.getItem("access_token");
+      try {
+        const data = await apiFetch(API_BASE_URL + "/assessments/quiz/questions", {
+          headers: { "Authorization": "Bearer " + token }
+        });
+        APPLIED_QUIZ_QUESTIONS = data.questions || [];
+      } catch (e) {
+        console.error("Failed to fetch applied quiz questions", e);
+      }
+    }
+
+    function renderAppliedQuizQuestions() {
+      const wrap = document.getElementById('coding-questions');
+      if (!APPLIED_QUIZ_QUESTIONS || APPLIED_QUIZ_QUESTIONS.length === 0) {
+        wrap.innerHTML = `<div class="card"><p style="color:var(--muted);">Loading scenario questions...</p></div>`;
+        return;
+      }
+      wrap.innerHTML = APPLIED_QUIZ_QUESTIONS.map((q, i) => `
+        <div class="q-card" style="margin-bottom:18px;">
+          <div class="q-card-top"><span class="q-title">${i + 1}. ${q.question}</span></div>
+          <div class="quiz-options" style="display:flex;flex-direction:column;gap:8px;margin-top:12px;">
+            ${q.options.map(opt => `
+              <label class="quiz-option" style="display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--panel2);border-radius:8px;cursor:pointer;">
+                <input type="radio" name="applied-q-${q.id}" value="${opt.replace(/"/g, '&quot;')}">
+                <span>${opt}</span>
+              </label>
+            `).join('')}
+          </div>
+        </div>
+      `).join('') + `
+        <div class="form-actions" style="justify-content:flex-start;padding:10px 0;">
+          <button class="btn btn-primary" onclick="submitAppliedQuiz()" id="btn-submit-applied-quiz">Submit Applied Test</button>
+        </div>
+      `;
+    }
+
+    async function submitAppliedQuiz() {
+      if (APPLIED_QUIZ_QUESTIONS.length === 0) return;
+      const btn = document.getElementById('btn-submit-applied-quiz');
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = '<span class="spinner"></span>Submitting...';
+      }
+
+      const answers = {};
+      const question_ids = [];
+      APPLIED_QUIZ_QUESTIONS.forEach(q => {
+        question_ids.push(q.id);
+        const sel = document.querySelector(`input[name="applied-q-${q.id}"]:checked`);
+        if (sel) answers[q.id] = sel.value;
+      });
+
+      const token = sessionStorage.getItem("access_token");
+      try {
+        const data = await apiFetch(API_BASE_URL + "/assessments/quiz/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Authorization": "Bearer " + token },
+          body: JSON.stringify({ question_ids, answers })
+        });
+
+        const score = Math.round(data.percentage);
+        twin.coding = { score: score, type: 'quiz' };
+
+        // Persist applied_quiz consolidated record
+        await apiFetch(API_BASE_URL + "/assessments/complete", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Authorization": "Bearer " + token },
+          body: JSON.stringify({ assessment_type: "applied_quiz", score: score, details: { results: data.results } })
+        }).catch(e => console.warn("Could not persist applied_quiz completion:", e));
+
+        const stat = document.getElementById('coding-status');
+        if (stat) {
+          stat.className = 'tag-pill pill-ok';
+          stat.textContent = 'Score: ' + score + '%';
+        }
+        const contBtn = document.getElementById('btn-coding-continue');
+        if (contBtn) contBtn.disabled = false;
+        if (btn) btn.textContent = 'Applied Test Submitted (' + score + '%)';
+        refreshSidebarBadges();
+        if (typeof renderCRI === 'function') renderCRI();
+
+        // Highlight correct and submitted answers with feedback
+        if (data.results) {
+          APPLIED_QUIZ_QUESTIONS.forEach(q => {
+            const res = data.results[q.id];
+            if (res) {
+              const options = document.querySelectorAll(`input[name="applied-q-${q.id}"]`);
+              options.forEach(opt => {
+                const label = opt.closest('.quiz-option');
+                if (label) {
+                  label.style.border = '1px solid transparent';
+                  label.style.backgroundColor = 'transparent';
+
+                  if (opt.value === res.correct_answer) {
+                    label.style.border = '1px solid #4CAF50';
+                    label.style.backgroundColor = 'rgba(76, 175, 80, 0.15)';
+                  } else if (opt.value === res.submitted_answer && !res.correct) {
+                    label.style.border = '1px solid #f44336';
+                    label.style.backgroundColor = 'rgba(244, 67, 54, 0.15)';
+                  }
+                }
+                opt.disabled = true;
+              });
+            }
+          });
+        }
+      } catch (err) {
+        alert(err.message || "Failed to submit applied test");
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = 'Submit Applied Test';
+        }
+      }
+    }
+
+    function changeCodingLang(lang) {
+      codingLang = lang;
+      renderCodingQuestions();
+    }
+    function renderCodingQuestions() {
+      const wrap = document.getElementById('coding-questions');
+      wrap.innerHTML = CODING_QUESTIONS.map((q, i) => `
+    <div class="q-card">
+      <div class="q-card-top">
+        <span class="q-title">${i + 1}. ${q.title}</span>
+        <span class="q-diff diff-${q.diff.toLowerCase()}">${q.diff}</span>
+      </div>
+      <div class="q-desc">${q.desc}</div>
+      <textarea class="code-editor" id="code-input-${i}" style="width:100%; font-family:'IBM Plex Mono', monospace; white-space:pre; border:1px solid var(--border); background:var(--panel2); color:#fff; padding:10px;">${(q.stubs[codingLang] || q.stubs.python).replace(/</g, '&lt;')}</textarea>
+      <button class="btn btn-primary" onclick="runQuestion(${i})" id="run-btn-${i}">Run tests (Judge0)</button>
+      <div class="q-result ${codingResults[i] === undefined ? 'hidden' : ''}" id="q-result-${i}">${codingResults[i] !== undefined ? codingResultHTML(codingResults[i]) : ''}</div>
+    </div>
+  `).join('');
+    }
+    async function fetchSqlQuestions() {
+      if (SQL_QUESTIONS.length > 0) return;
+      const token = sessionStorage.getItem("access_token");
+      try {
+        const data = await apiFetch(API_BASE_URL + "/assessments/sql/questions", {
+          headers: { "Authorization": "Bearer " + token }
+        });
+        SQL_QUESTIONS = data.map(q => ({
+          problem_id: q.problem_id,
+          title: q.title,
+          diff: "Medium",
+          desc: q.description,
+          schema: q.schema_info
+        }));
+      } catch (e) {
+        console.error("Failed to fetch SQL questions");
+      }
+    }
+
+    function renderSqlQuestions() {
+      const wrap = document.getElementById('coding-questions');
+      wrap.innerHTML = SQL_QUESTIONS.map((q, i) => `
+    <div class="q-card">
+      <div class="q-card-top">
+        <span class="q-title">${i + 1}. ${q.title}</span>
+        <span class="q-diff diff-${q.diff.toLowerCase()}">${q.diff}</span>
+      </div>
+      <div class="q-desc">${q.desc}</div>
+      <div class="schema-block">-- schema\n${q.schema}</div>
+      <textarea class="sql-input" id="sql-input-${i}" rows="4" placeholder="SELECT ..."></textarea>
+      <button class="btn btn-primary" onclick="runSqlQuestion(${i})" id="sql-run-btn-${i}">Run query</button>
+      <div class="q-result ${sqlResults[i] === undefined ? 'hidden' : ''}" id="sql-result-${i}">${sqlResults[i] !== undefined ? codingResultHTML(sqlResults[i]) : ''}</div>
+    </div>
+  `).join('');
+    }
+    let SERVER_QUIZ_QUESTIONS = [];
+    async function fetchQuizQuestions() {
+      const token = sessionStorage.getItem("access_token");
+      try {
+        const data = await apiFetch(API_BASE_URL + "/assessments/quiz/questions", {
+          headers: { "Authorization": "Bearer " + token }
+        });
+        SERVER_QUIZ_QUESTIONS = data.questions;
+      } catch (e) {
+        console.error("Failed to fetch quiz questions");
+        alert(e.message || "Failed to load quiz");
+      }
+    }
+
+    function renderQuizQuestions() {
+      const wrap = document.getElementById('quiz-questions');
+      wrap.innerHTML = SERVER_QUIZ_QUESTIONS.map((q, i) => `
+    <div class="q-card">
+      <div class="q-card-top"><span class="q-title">${i + 1}. ${q.question}</span></div>
+      <div class="quiz-options">
+        ${q.options.map((opt, oi) => `
+          <label class="quiz-option">
+            <input type="radio" name="quiz-q-${q.id}" value="${opt.replace(/"/g, '&quot;')}">
+            <span>${opt}</span>
+          </label>
+        `).join('')}
+      </div>
+    </div>
+  `).join('') + `<div class="form-actions" style="justify-content:flex-start;padding:0;">
+      <button class="btn btn-primary" onclick="submitQuiz()" id="btn-submit-quiz">${quizAnswered ? 'Re-submit quiz' : 'Submit quiz'}</button>
+    </div>`;
+    }
+
+    async function submitQuiz() {
+      if (SERVER_QUIZ_QUESTIONS.length === 0) return;
+      const btn = document.getElementById('btn-submit-quiz');
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner"></span>Submitting...';
+
+      const answers = {};
+      const question_ids = [];
+      SERVER_QUIZ_QUESTIONS.forEach((q) => {
+        question_ids.push(q.id);
+        const sel = document.querySelector(`input[name="quiz-q-${q.id}"]:checked`);
+        if (sel) answers[q.id] = sel.value;
+      });
+
+      const token = sessionStorage.getItem("access_token");
+      try {
+        const data = await apiFetch(API_BASE_URL + "/assessments/quiz/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Authorization": "Bearer " + token },
+          body: JSON.stringify({ question_ids, answers })
+        });
+
+        quizAnswered = true;
+        twin.quiz = { score: data.percentage, type: 'quiz', questions: SERVER_QUIZ_QUESTIONS.map(q => ({ title: q.question, score: null })) };
+        document.getElementById('quiz-status').className = 'tag-pill pill-ok';
+        document.getElementById('quiz-status').textContent = 'Quiz score: ' + data.score + '/' + data.max_score + ' (' + data.percentage.toFixed(0) + '%)';
+        document.getElementById('btn-quiz-continue').disabled = false;
+        btn.textContent = 'Quiz Completed';
+        refreshSidebarBadges();
+        checkAssessmentComplete();
+
+        // Highlight correct/incorrect answers
+        if (data.results) {
+          SERVER_QUIZ_QUESTIONS.forEach(q => {
+            const res = data.results[q.id];
+            if (res) {
+              // Find all options for this question
+              const options = document.querySelectorAll(`input[name="quiz-q-${q.id}"]`);
+              options.forEach(opt => {
+                const label = opt.closest('.quiz-option');
+                label.style.border = '1px solid transparent';
+                label.style.backgroundColor = 'transparent';
+
+                if (opt.value === res.correct_answer) {
+                  label.style.border = '1px solid #4CAF50';
+                  label.style.backgroundColor = 'rgba(76, 175, 80, 0.1)';
+                } else if (opt.value === res.submitted_answer && !res.correct) {
+                  label.style.border = '1px solid #f44336';
+                  label.style.backgroundColor = 'rgba(244, 67, 54, 0.1)';
+                }
+                opt.disabled = true;
+              });
+            }
+          });
+        }
+      } catch (err) {
+        alert(err.message || "Network error submitting quiz");
+        btn.disabled = false;
+        btn.textContent = quizAnswered ? 'Re-submit quiz' : 'Submit quiz';
+      }
+    }
+    function codingResultHTML(res) {
+      // res is the normalized response from backend
+      if (typeof res === 'number') {
+        // Fallback for sqlResults which still uses pct
+        return `<span>${Math.round(res / 10)}/10 test cases</span>
+      <div class="bar-track"><div class="bar-fill" style="width:${res}%"></div></div>
+      <span>${res}%</span>`;
+      }
+
+      const statusColor = res.passed ? 'var(--cyan)' : '#f44336';
+      const out = res.stdout ? `<div><strong>Output:</strong><pre style="background:#000;padding:5px;max-height:100px;overflow:auto;color:#ccc">${res.stdout}</pre></div>` : '';
+      const err = res.stderr ? `<div><strong style="color:#f44336;">Error:</strong><pre style="background:#000;color:#f44336;padding:5px;max-height:100px;overflow:auto;">${res.stderr}</pre></div>` : '';
+      const cmp = res.compile_output ? `<div><strong style="color:#f44336;">Compile Error:</strong><pre style="background:#000;color:#f44336;padding:5px;max-height:100px;overflow:auto;">${res.compile_output}</pre></div>` : '';
+
+      return `<div style="display:flex;flex-direction:column;gap:5px;">
+    <strong style="color:${statusColor}">${res.status}</strong>
+    <span style="color:${statusColor}">Passed: ${res.tests_passed} / ${res.tests_total} | Score: ${res.score}%</span>
+    ${res.time ? `<small>Time: ${res.time}s | Memory: ${res.memory}KB</small>` : ''}
+    ${out}
+    ${err}
+    ${cmp}
+  </div>`;
+    }
+
+    async function runQuestion(i) {
+      const btn = document.getElementById('run-btn-' + i);
+      const code = document.getElementById('code-input-' + i).value;
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner"></span>Submitting...';
+
+      const token = sessionStorage.getItem("access_token");
+      try {
+        const data = await apiFetch(API_BASE_URL + "/assessments/code/run", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Authorization": "Bearer " + token },
+          body: JSON.stringify({ problem_id: String(i), language: codingLang, source_code: code })
+        });
+        pollSubmission(data.submission_token, i, btn);
+      } catch (err) {
+        alert(err.message || "Network error."); btn.disabled = false; btn.textContent = 'Run tests (Judge0)';
+      }
+    }
+
+    async function pollSubmission(submissionToken, i, btn) {
+      const token = sessionStorage.getItem("access_token");
+      let attempts = 0;
+
+      const poll = async () => {
+        attempts++;
+        if (attempts > 30) {
+          alert("Execution timed out.");
+          btn.disabled = false;
+          btn.textContent = 'Run tests (Judge0)';
+          return;
+        }
+
+        try {
+          const data = await apiFetch(API_BASE_URL + "/assessments/code/result/" + submissionToken, {
+            headers: { "Authorization": "Bearer " + token }
+          });
+
+          // 1=In Queue, 2=Processing
+          if (data.status_id <= 2) {
+            btn.innerHTML = `<span class="spinner"></span>${data.status}...`;
+            setTimeout(poll, 1000);
+          } else {
+            // Terminal state
+            codingResults[i] = data; // Store full object
+            const resultDiv = document.getElementById('q-result-' + i);
+            resultDiv.classList.remove('hidden');
+            resultDiv.innerHTML = codingResultHTML(data);
+
+            btn.disabled = false;
+            btn.textContent = 'Re-run tests';
+            checkAssessmentComplete();
+          }
+        } catch (err) {
+          alert(err.message || "Error checking result status.");
+          btn.disabled = false;
+          btn.textContent = 'Run tests (Judge0)';
+        }
+      };
+
+      setTimeout(poll, 1000);
+    }
+    async function runSqlQuestion(i) {
+      const btn = document.getElementById('sql-run-btn-' + i);
+      const code = document.getElementById('sql-input-' + i).value;
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner"></span>Executing...';
+
+      const token = sessionStorage.getItem("access_token");
+      try {
+        const data = await apiFetch(API_BASE_URL + "/assessments/sql/run", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Authorization": "Bearer " + token },
+          body: JSON.stringify({ problem_id: SQL_QUESTIONS[i].problem_id, source_code: code })
+        });
+        sqlResults[i] = data; // store the normalized response object
+
+        const resultDiv = document.getElementById('sql-result-' + i);
+        resultDiv.classList.remove('hidden');
+
+        let html = `<div style="display:flex;flex-direction:column;gap:5px;">
+      <strong style="color:${data.passed ? 'var(--cyan)' : '#f44336'}">${data.status}</strong>
+      <span>Score: ${data.score}%</span>`;
+
+        if (data.expected_columns && data.expected_columns.length > 0 && data.returned_rows) {
+          html += `<table style="width:100%; border-collapse:collapse; margin-top:10px; font-size:12px;">
+        <tr style="border-bottom:1px solid var(--border);">
+          ${data.expected_columns.map(c => `<th style="padding:4px;text-align:left;">${c}</th>`).join('')}
+        </tr>`;
+          data.returned_rows.forEach(r => {
+            html += `<tr style="border-bottom:1px solid #333;">
+          ${r.map(v => `<td style="padding:4px;">${v !== null ? v : 'NULL'}</td>`).join('')}
+        </tr>`;
+          });
+          html += `</table>`;
+        } else if (data.status === 'Accepted' && data.returned_rows && data.returned_rows.length === 0) {
+          html += `<div>No rows returned.</div>`;
+        }
+
+        html += `</div>`;
+        resultDiv.innerHTML = html;
+
+        btn.disabled = false;
+        btn.textContent = 'Re-run query';
+        checkAssessmentComplete();
+      } catch (err) {
+        alert(err.message || "Network error.");
+        btn.disabled = false;
+        btn.textContent = 'Run query';
+      }
+    }
+    function checkAssessmentComplete() {
+      const type = getAssessmentType();
+      const results = type === 'sql' ? sqlResults : codingResults;
+      const questions = type === 'sql' ? SQL_QUESTIONS : CODING_QUESTIONS;
+      if (results.filter(r => r !== undefined).length === questions.length) {
+        let avg = 0;
+        if (type === 'coding' || type === 'sql') {
+          // Use the actual score parsed by the backend
+          const scoreSum = results.reduce((a, b) => a + (b.score || 0), 0);
+          avg = Math.round(scoreSum / results.length);
+        } else {
+          avg = Math.round(results.reduce((a, b) => a + b, 0) / results.length);
+        }
+        twin.coding = { score: avg, type, questions: questions.map((q, i) => ({ title: q.title, score: (type === 'coding' || type === 'sql') ? results[i].score : results[i] })) };
+        document.getElementById('coding-status').className = 'tag-pill pill-ok';
+        document.getElementById('coding-status').textContent = (type === 'sql' ? 'SQL score: ' : 'Coding score: ') + avg + '%';
+        document.getElementById('btn-coding-continue').disabled = false;
+        refreshSidebarBadges();
+
+        // Persist consolidated coding/sql score to backend for CRI calculation
+        const token = sessionStorage.getItem("access_token");
+        if (token) {
+          apiFetch(API_BASE_URL + "/assessments/complete", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "Authorization": "Bearer " + token },
+            body: JSON.stringify({
+              assessment_type: type,
+              score: avg,
+              details: { results: results }
+            })
+          }).then(() => {
+            if (typeof renderCRI === 'function') renderCRI();
+          }).catch(err => console.warn("Failed to persist complete assessment:", err));
+        }
+      }
+    }
+
+    // Interview assessment 
+    let videoFile = null;
+    function handleVideoSelected(files) {
+      if (!files.length) return;
+      videoFile = files[0];
+      document.getElementById('video-filechip').innerHTML =
+        `<div class="file-chip"><span class="dot"></span>${videoFile.name} · ${(videoFile.size / 1024 / 1024).toFixed(1)} MB</div>`;
+      document.getElementById('video-analyze-wrap').style.display = 'flex';
+      document.getElementById('interview-results-card').classList.add('hidden');
+    }
+
+    function switchInterviewTab(tab) {
+      document.querySelectorAll('#page-interview .cri-tab').forEach(t => t.classList.toggle('active', t.dataset.itab === tab));
+      document.querySelectorAll('#page-interview .subpage').forEach(p => p.classList.remove('active'));
+      document.getElementById('itab-' + tab).classList.add('active');
+    }
+
+    let mediaRecorder, mediaStream, recordedChunks = [];
+    let speechRecognizer = null;
+
+    async function startRecording() {
+      try {
+        mediaStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+        const preview = document.getElementById('record-preview');
+        preview.srcObject = mediaStream;
+        preview.style.display = 'block';
+        recordedChunks = [];
+
+        let transcriptDiv = document.getElementById('live-transcript');
+        if (!transcriptDiv) {
+          transcriptDiv = document.createElement('div');
+          transcriptDiv.id = 'live-transcript';
+          transcriptDiv.style = 'margin-top:10px; font-size:13px; color:var(--ink); padding:12px; background:var(--panel2); border-radius:6px; border:1px solid var(--line-soft); min-height:40px;';
+          preview.parentNode.insertBefore(transcriptDiv, preview.nextSibling);
+        }
+        transcriptDiv.innerHTML = '<span style="color:var(--cyan)">Listening...</span>';
+
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (SpeechRecognition) {
+          speechRecognizer = new SpeechRecognition();
+          speechRecognizer.continuous = true;
+          speechRecognizer.interimResults = true;
+
+          let finalTranscript = '';
+          speechRecognizer.onresult = (event) => {
+            let interimTranscript = '';
+            for (let i = event.resultIndex; i < event.results.length; ++i) {
+              if (event.results[i].isFinal) {
+                finalTranscript += event.results[i][0].transcript + ' ';
+              } else {
+                interimTranscript += event.results[i][0].transcript;
+              }
+            }
+            transcriptDiv.innerHTML = `<strong>Live Transcript:</strong> ${finalTranscript} <i style="color:var(--muted)">${interimTranscript}</i>`;
+          };
+
+          speechRecognizer.onerror = () => {
+            transcriptDiv.innerHTML += '<br><small style="color:var(--amber)">Speech recognition error/timeout. Recording continues normally.</small>';
+          }
+          speechRecognizer.start();
+        } else {
+          transcriptDiv.innerHTML = '<small style="color:var(--muted)">Live transcription preview not supported in this browser, but your recording will still be scored.</small>';
+        }
+
+        mediaRecorder = new MediaRecorder(mediaStream);
+        mediaRecorder.ondataavailable = e => { if (e.data.size > 0) recordedChunks.push(e.data); };
+        mediaRecorder.onstop = () => {
+          mediaStream.getTracks().forEach(t => t.stop());
+          if (speechRecognizer) {
+            speechRecognizer.stop();
+            speechRecognizer = null;
+          }
+          document.getElementById('record-analyze-wrap').classList.remove('hidden');
+        };
+        mediaRecorder.start();
+        document.getElementById('btn-start-record').classList.add('hidden');
+        document.getElementById('btn-stop-record').classList.remove('hidden');
+      } catch (err) {
+        alert("Couldn't access your camera or mic. Try the upload tab, or use \"Type instead\" if you don't have one.");
+      }
+    }
+    function stopRecording() {
+      if (mediaRecorder && mediaRecorder.state !== 'inactive') mediaRecorder.stop();
+      if (speechRecognizer) {
+        speechRecognizer.stop();
+        speechRecognizer = null;
+      }
+      document.getElementById('btn-stop-record').classList.add('hidden');
+      const startBtn = document.getElementById('btn-start-record');
+      startBtn.classList.remove('hidden');
+      startBtn.textContent = 'Record again';
+    }
+
+
+    let currentInterviewAttempt = null;
+    let currentInterviewSessionId = null;
+    let currentInterviewQuestions = [];
+
+    async function loadInterviewQuestions() {
+      const token = sessionStorage.getItem("access_token");
+      if (!token) {
+        alert("Your session has expired. Please log in again.");
+        return;
+      }
+      // Only reset count and session ID when freshly entering the interview page (not on tryAgain)
+      if (currentInterviewAttempt === null) {
+        interviewAttemptCount = 0;
+        currentInterviewSessionId = crypto.randomUUID();
+      }
+
+      try {
+        const res = await apiFetch(API_BASE_URL + "/assessments/interview/questions", {
+          headers: { "Authorization": "Bearer " + token }
+        });
+        currentInterviewAttempt = res.attempt_id;
+        currentInterviewQuestions = res.questions;
+        if (currentInterviewQuestions.length > 0) {
+          document.getElementById('interview-question').textContent = '"' + currentInterviewQuestions[0].question + '"';
+        }
+      } catch (err) {
+        alert("Failed to load interview questions: " + getReadableErrorMessage(err));
+      }
+    }
+
+    async function analyzeInterview(mode) {
+      const token = sessionStorage.getItem("access_token");
+      if (!token) {
+        alert("Your session has expired. Please log in again.");
+        return;
+      }
+
+      mode = mode || 'video';
+      const btnId = mode === 'text' ? 'btn-analyze-text' : (mode === 'media' ? 'btn-analyze-record' : 'btn-analyze-video');
+      const btn = document.getElementById(btnId);
+      btn.disabled = true;
+
+      try {
+        if (!currentInterviewAttempt || currentInterviewQuestions.length === 0) {
+          throw new Error("No active interview attempt. Please refresh.");
+        }
+        const qId = currentInterviewQuestions[0].id;
+
+        let res;
+        if (mode === 'text') {
+          btn.innerHTML = '<span class="spinner"></span>Scoring your answer…';
+          const answerText = document.getElementById('answer-text').value.trim();
+          if (!answerText) throw new Error("Please type an answer.");
+
+          const payload = {
+            attempt_id: currentInterviewAttempt,
+            session_id: currentInterviewSessionId,
+            answers: {}
+          };
+          payload.answers[qId] = answerText;
+
+          res = await apiFetch(API_BASE_URL + "/assessments/interview/submit", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "Authorization": "Bearer " + token
+            },
+            body: JSON.stringify(payload)
+          });
+        } else {
+          btn.innerHTML = '<span class="spinner"></span>Transcribing &amp; scoring…';
+          const formData = new FormData();
+          formData.append('attempt_id', currentInterviewAttempt);
+          formData.append('question_id', qId);
+          formData.append('session_id', currentInterviewSessionId);
+          formData.append('mode', mode === 'media' ? 'video_recording' : 'video_upload');
+
+          if (mode === 'media') {
+            if (!recordedChunks || recordedChunks.length === 0) throw new Error("No recording found.");
+            const blob = new Blob(recordedChunks, { type: 'video/webm' });
+            formData.append('file', blob, 'recording.webm');
+          } else {
+            if (!videoFile) throw new Error("No video file selected.");
+            formData.append('file', videoFile);
+          }
+
+          res = await apiFetch(API_BASE_URL + "/assessments/interview/submit_media", {
+            method: "POST",
+            headers: {
+              "Authorization": "Bearer " + token
+            },
+            body: formData
+          });
+        }
+
+        const metrics = {
+          "Clarity": res.clarity_score,
+          "Structure": res.structure_score,
+          "Confidence": res.confidence_score,
+          "Filler usage": res.filler_score,
+          "Relevance": res.relevance_score
+        };
+
+        let sourceLabel = mode === 'text' ? 'Typed' : (mode === 'media' ? 'Video Recording' : 'Video Upload');
+        interviewAttemptCount++;
+
+        // Keep the best score across attempts in twin.interview
+        if (!twin.interview || res.score > (twin.interview.avg || 0)) {
+          twin.interview = { scores: metrics, avg: res.score, score: res.score, source: sourceLabel };
+        } else {
+          // Update scores display with current attempt but keep best avg
+          twin.interview = { scores: metrics, avg: twin.interview.avg, score: twin.interview.avg, source: sourceLabel, currentScore: res.score };
+        }
+        renderInterviewResults();
+        fetchCRI();
+
+        // Render transcript if available
+        const tBox = document.getElementById('interview-transcript-box');
+        const tContent = document.getElementById('interview-transcript-content');
+        const tLabel = document.getElementById('interview-transcript-label');
+        const tSub = document.getElementById('interview-transcript-sublabel');
+
+        if (res.transcript && res.transcript.trim().length > 0) {
+          tBox.style.display = 'block';
+          tContent.textContent = res.transcript;
+
+          if (mode === 'text') {
+            tLabel.textContent = 'YOUR ANSWER';
+            tSub.style.display = 'none';
+          } else if (mode === 'video') {
+            tLabel.textContent = 'VIDEO TRANSCRIPT';
+            tSub.textContent = 'Generated by local Whisper';
+            tSub.style.display = 'block';
+          } else if (mode === 'media') {
+            tLabel.textContent = 'FINAL WHISPER TRANSCRIPT';
+            tSub.textContent = 'Generated by local Whisper and used for assessment';
+            tSub.style.display = 'block';
+          }
+        } else {
+          tBox.style.display = 'block';
+          tLabel.textContent = mode === 'text' ? 'YOUR ANSWER' : 'VIDEO TRANSCRIPT';
+          tContent.textContent = 'Transcript unavailable — no speech was detected.';
+          tSub.style.display = 'none';
+        }
+
+        // Render Score Explanation
+        if (res.relevance_metadata && res.relevance_metadata[qId]) {
+          const meta = res.relevance_metadata[qId];
+          const explainDiv = document.getElementById('interview-explain');
+          explainDiv.innerHTML = `
+        <details>
+          <summary style="cursor: pointer; font-weight: 600; color: var(--cyan);">How was my score calculated?</summary>
+          <div style="margin-top: 12px; font-size: 13px; line-height: 1.6; color: var(--muted); padding-left: 10px; border-left: 2px solid var(--line-soft);">
+            <p style="margin-bottom: 8px;"><strong>Relevance (${meta.final_relevance}%):</strong> Computed from Semantic Matching (${meta.semantic_relevance}%), Expected Topics (${meta.expected_topic_coverage}%), and Required Elements (${meta.required_element_coverage}%).</p>
+            <p style="margin-bottom: 8px;"><strong>Clarity (${res.clarity_score}%):</strong> Evaluates sentence structure and verbosity. Meaningless or excessively short answers are penalized.</p>
+            <p style="margin-bottom: 8px;"><strong>Structure (${res.structure_score}%):</strong> Checks for multi-sentence organization and transition words.</p>
+            <p style="margin-bottom: 8px;"><strong>Confidence (${res.confidence_score}%):</strong> Analyzes the text for hedging or uncertainty phrases (e.g., "maybe", "I guess"). Meaningless answers cannot score highly.</p>
+            <p style="margin-bottom: 8px;"><strong>Filler Usage (${res.filler_score}%):</strong> Penalizes excessive conversational fillers (e.g., "um", "like"). Meaningless answers are penalized here as well.</p>
+            <p style="margin-bottom: 0;"><em>Final Score:</em> A combination of your communication dimensions, strictly gated by Relevance. Irrelevant answers cannot score above 30-50%.</p>
+            
+            <h4 style="margin: 16px 0 8px; color: var(--ink); font-size: 13px;">RELEVANCE BREAKDOWN</h4>
+            <ul style="margin: 0 0 16px 20px; padding: 0;">
+                <li>Semantic relevance: ${meta.semantic_relevance}/100</li>
+                <li>Expected-topic coverage: ${meta.expected_topic_coverage}/100</li>
+                <li>Question-specific evidence: ${meta.question_specific_evidence}/100</li>
+                <li>Original answer evidence: ${meta.original_answer_evidence}/100</li>
+                <li>Question repetition: ${Math.round(meta.question_repetition_ratio * 100)}%</li>
+                <li><strong>Final relevance: ${meta.final_relevance}/100</strong></li>
+            </ul>
+
+            <h4 style="margin: 16px 0 8px; color: var(--ink); font-size: 13px;">QUESTION REPETITION CHECK</h4>
+            <p style="margin-bottom: 16px;">Question overlap detected: ${Math.round(meta.question_repetition_ratio * 100)}%<br>
+            ${meta.question_repetition_ratio > 0.4 ? "Most of the response repeated the interview question rather than providing new answer content." : "No significant question repetition detected."}</p>
+
+            <h4 style="margin: 16px 0 8px; color: var(--ink); font-size: 13px;">MATCHED TOPICS & EVIDENCE</h4>
+            <div style="margin-bottom: 16px;">
+                ${meta.matched_topics && meta.matched_topics.length > 0 ?
+              '<ul style="margin: 0 0 10px 20px; padding: 0;">' +
+              meta.matched_topics.map(t => `<li style="margin-bottom: 6px;"><span style="color: #10b981;">✓</span> <strong>${t.topic.charAt(0).toUpperCase() + t.topic.slice(1)}</strong>${t.evidence ? `<br><span style="font-size:11px;color:var(--muted-dim);">Evidence: "${t.evidence}"</span>` : ''}</li>`).join('') +
+              '</ul>'
+              : '<p style="margin: 0 0 10px 10px; font-style: italic;">None detected</p>'
+            }
+                
+                <h4 style="margin: 16px 0 8px; color: var(--ink); font-size: 13px;">MISSING CONCEPTS</h4>
+                ${meta.missing_topics && meta.missing_topics.length > 0 ?
+              '<ul style="margin: 0 0 10px 20px; padding: 0;">' +
+              meta.missing_topics.map(t => `<li>${t}</li>`).join('') +
+              '</ul>'
+              : '<p style="margin: 0 0 10px 10px; font-style: italic;">None</p>'
+            }
+            </div>
+
+            <h4 style="margin: 16px 0 8px; color: var(--ink); font-size: 13px;">WHY THIS MATTERS</h4>
+            <p style="margin-bottom: 0;">Strong candidates provide original technical evidence rather than just echoing the prompt. Covering expected topics demonstrates deep knowledge of the subject matter.</p>
+          </div>
+        </details>
+      `;
+        }
+
+        btn.disabled = false;
+        btn.textContent = mode === 'text' ? 'Re-analyze answer' : 'Re-analyze response';
+        refreshSidebarBadges();
+      } catch (err) {
+        btn.disabled = false;
+        btn.textContent = 'Retry';
+        alert(getReadableErrorMessage(err, "Failed to submit interview"));
+
+        if (err.message && err.message.toLowerCase().includes("transcription unavailable")) {
+          const msgBox = document.getElementById('interview-explain');
+          msgBox.innerHTML = `<b>Video could not be transcribed. Please try again or use the typed answer option.</b>`;
+          document.getElementById('interview-results-card').classList.remove('hidden');
+          document.getElementById('interview-metrics').innerHTML = "";
+        }
+      }
+    }
+
+    let interviewAttemptCount = 0;
+
+    async function loadInterviewHistory() {
+      const token = sessionStorage.getItem("access_token");
+      if (!token) return;
+      try {
+        const url = API_BASE_URL + "/assessments/interview/history" + (currentInterviewSessionId ? "?session_id=" + currentInterviewSessionId : "");
+        const res = await apiFetch(url, {
+          headers: { "Authorization": "Bearer " + token }
+        });
+        if (res.total_attempts > 1) {
+          const wrap = document.getElementById('interview-history-wrap');
+          const list = document.getElementById('interview-history-list');
+          const bestEl = document.getElementById('interview-best-score');
+          wrap.style.display = 'block';
+          list.innerHTML = res.attempts.map(a =>
+            `<div style="display:flex;justify-content:space-between;font-size:13px;padding:4px 0;border-bottom:1px solid rgba(255,255,255,0.06)">
+          <span>Attempt ${a.attempt_number} &nbsp;<span style="color:var(--muted-dim);font-size:11px;">(${a.input_mode})</span></span>
+          <b>${a.score}/100</b>
+        </div>`
+          ).join('');
+          if (res.best_score !== null) bestEl.textContent = res.best_score + '/100';
+        }
+        // Update twin with best score so CRI can use it
+        if (res.best_score !== null && twin.interview) {
+          twin.interview.avg = res.best_score;
+        }
+      } catch (e) { /* silently ignore — history is informational */ }
+    }
+
+    function renderInterviewResults() {
+      document.getElementById('interview-results-card').classList.remove('hidden');
+      const wrap = document.getElementById('interview-metrics');
+
+      if (!twin.interview || !twin.interview.scores) return;
+
+      wrap.innerHTML = Object.entries(twin.interview.scores).map(([k, v]) => `
+    <div class="metric-row">
+      <div class="metric-name">${k}</div>
+      <div class="metric-bar-track"><div class="metric-bar-fill" style="width:${v}%"></div></div>
+      <div class="metric-val mono">${v}</div>
+    </div>
+  `).join('');
+
+      // Display the current attempt score
+      document.getElementById('interview-overall-score').textContent = twin.interview.currentScore !== undefined ? Math.round(twin.interview.currentScore) : Math.round(twin.interview.avg);
+
+
+      // Load and display full attempt history
+      loadInterviewHistory();
+    }
+
+    async function tryInterviewAgain() {
+      // Reset UI state for a new attempt but DO NOT clear previous attempts from DB
+      document.getElementById('interview-results-card').classList.add('hidden');
+      document.getElementById('interview-history-wrap').style.display = 'none';
+      // Clear input fields
+      const textarea = document.getElementById('answer-text');
+      if (textarea) textarea.value = '';
+      videoFile = null;
+      recordedChunks = [];
+      document.getElementById('video-filechip').innerHTML = '';
+      document.getElementById('video-analyze-wrap').style.display = 'none';
+      document.getElementById('record-analyze-wrap').classList.add('hidden');
+      // Re-load fresh questions for the new attempt
+      await loadInterviewQuestions();
+    }
+
+    function finishInterview() {
+      // Explicitly navigate to CRI only when user chooses to finish
+      goPage('cri');
+    }
+
+    //  Sidebar 
+    function refreshSidebarBadges() {
+      setBadge('profile', !!twin.profile);
+      setBadge('resume', !!twin.resume);
+      setBadge('quiz', !!twin.quiz);
+      setBadge('coding', !!twin.coding);
+      setBadge('interview', !!twin.interview);
+      setBadge('cri', !!(twin.cri && twin.cri.total !== undefined && twin.cri.status !== 'provisional') || !!(twin.profile && twin.resume && twin.quiz && twin.coding && twin.interview));
+    }
+    function setBadge(page, done) {
+      const link = document.querySelector('.side-link[data-page="' + page + '"]');
+      const badge = document.getElementById('badge-' + page);
+      if (!badge) return;
+      if (!badge.dataset.orig) badge.dataset.orig = badge.textContent;
+
+      if (done) {
+        link.classList.add('done');
+        let txt = '✓';
+
+        if (page === 'resume' && twin.resume && twin.resume.mlScore !== undefined && twin.resume.mlScore !== null) {
+          let r = twin.resume.mlScore;
+          let p = twin.resume.pScore !== undefined && twin.resume.pScore !== null ? twin.resume.pScore : '-';
+          txt = 'R:' + r + ' P:' + p;
+        } else if (page === 'quiz' && twin.quiz && twin.quiz.score !== undefined) {
+          txt = Math.round(twin.quiz.score) + '<span style="font-size:10px;margin-left:2px;color:var(--muted)">%</span>';
+        } else if (page === 'coding' && twin.coding && twin.coding.score !== undefined) {
+          txt = Math.round(twin.coding.score) + '<span style="font-size:10px;margin-left:2px;color:var(--muted)">%</span>';
+        } else if (page === 'interview' && twin.interview && (twin.interview.avg !== undefined || twin.interview.score !== undefined)) {
+          const invScore = twin.interview.avg !== undefined ? twin.interview.avg : twin.interview.score;
+          txt = Math.round(invScore) + '<span style="font-size:10px;margin-left:2px;color:var(--muted)">%</span>';
+        } else if (page === 'cri') {
+          if (twin.cri && twin.cri.total !== undefined && twin.cri.total !== null && twin.cri.status !== 'provisional') {
+            txt = twin.cri.total;
+          } else {
+            const ovEl = document.getElementById('ov-cri');
+            const criVal = ovEl ? ovEl.textContent.trim() : '';
+            if (criVal && criVal !== '—') txt = criVal;
+          }
+        }
+
+        badge.innerHTML = txt;
+      } else {
+        link.classList.remove('done');
+        badge.innerHTML = badge.dataset.orig;
+      }
+    }
+
+    async function renderOverview() {
+      const flow = [
+        { key: 'profile', title: 'Student profile', desc: 'Basic info + target role', page: 'profile' },
+        { key: 'resume', title: 'Resume intelligence', desc: 'Upload &amp; extract resume.pdf', page: 'resume' },
+        { key: 'quiz', title: 'Technical Quiz', desc: 'Role/domain specific knowledge', page: 'quiz' },
+        { key: 'coding', title: 'Applied problem solving', desc: 'Coding or SQL based on domain', page: 'coding' },
+        { key: 'interview', title: 'Interview assessment', desc: 'Communication scoring', page: 'interview' },
+        { key: 'cri', title: 'CRI &amp; recommendations', desc: 'Explainable score + roadmap', page: 'cri' }
+      ];
+      document.getElementById('flow-list').innerHTML = flow.map(f => {
+        const complete = !!twin[f.key] || (f.key === 'cri' && twin.profile && twin.resume && twin.quiz && twin.coding && twin.interview);
+        return `<li class="flow-item ${complete ? 'complete' : ''}">
+      <div class="flow-check"></div>
+      <div class="flow-body"><h4>${f.title}</h4><p>${f.desc}</p></div>
+      <span class="flow-arrow">${complete ? 'Done' : 'Open →'}</span>
+    </li>`;
+      }).join('');
+      document.querySelectorAll('#flow-list .flow-item').forEach((el, i) => {
+        el.style.cursor = 'pointer';
+        el.onclick = () => goPage(flow[i].page);
+      });
+
+      if (twin.profile) {
+        document.getElementById('ov-role').textContent = twin.profile.role || 'Not set';
+        document.getElementById('ov-domain').textContent = twin.profile.domain || 'Not set';
+      } else {
+        document.getElementById('ov-role').textContent = 'Not set';
+        document.getElementById('ov-domain').textContent = 'Not set';
+      }
+      const cri = await fetchCRI();
+      document.getElementById('ov-cri').textContent = (cri && cri.total !== undefined) ? cri.total : '—';
+      document.getElementById('ov-gaps').textContent = (cri && cri.gaps) ? cri.gaps.filter(g => !g.has).length : '—';
+      refreshSidebarBadges();
+    }
+
+    async function fetchCRI() {
+      try {
+        const token = sessionStorage.getItem("access_token");
+        if (!token) return null;
+        const res = await fetch(API_BASE_URL + "/cri", {
+          headers: { "Authorization": "Bearer " + token }
+        });
+
+        if (!res.ok) {
+          const errData = await res.json().catch(() => ({}));
+          return { error: errData.detail || "Error computing CRI" };
+        }
+        const data = await res.json();
+        const criData = {
+          total: Math.round(data.cri_score),
+          cri_score: data.cri_score,
+          T: data.components.T !== null ? Math.round(data.components.T) : '—',
+          R: data.components.R !== null ? Math.round(data.components.R) : '—',
+          C: data.components.C !== null ? Math.round(data.components.C) : '—',
+          I: data.components.I !== null ? Math.round(data.components.I) : '—',
+          P: data.components.P !== null ? Math.round(data.components.P) : '—',
+          gaps: data.gaps || [],
+          status: data.status,
+          missing_components: data.missing_components || [],
+          weights: data.weights_used,
+          role: data.target_role || '',
+          domain: data.target_domain || ''
+        };
+        twin.cri = criData;
+        refreshSidebarBadges();
+        return criData;
+      } catch (e) {
+        console.error("Error fetching CRI", e);
+        return { error: e.message };
+      }
+    }
+
+    async function renderCRI() {
+      const cri = await fetchCRI();
+
+      if (!cri || cri.error || cri.status === 'provisional') {
+        document.getElementById('cri-empty').classList.remove('hidden');
+        document.getElementById('cri-content').classList.add('hidden');
+
+        const msgEl = document.getElementById('cri-error-message');
+        if (msgEl) {
+          if (cri && cri.error) {
+            msgEl.textContent = "CRI cannot be generated yet. " + cri.error;
+          } else if (cri && cri.missing_components && cri.missing_components.length > 0) {
+            const labels = { T: 'Technical Quiz', C: 'Applied Problem Solving', I: 'Interview', R: 'Resume', P: 'Projects' };
+            const missing = cri.missing_components.map(k => labels[k] || k).join(', ');
+            msgEl.textContent = `Missing components: ${missing}`;
+          } else {
+            msgEl.textContent = "";
+          }
+        }
+        return;
+      }
+      document.getElementById('cri-empty').classList.add('hidden');
+      document.getElementById('cri-content').classList.remove('hidden');
+
+      // Dynamic header text
+      if (cri.weights) {
+        const typeLabel = { coding: 'Coding Test', sql: 'SQL Test', quiz: 'Quiz' }[getAssessmentType()] || 'Coding';
+        document.getElementById('cri-header-text').innerHTML = `A transparent, weighted score &mdash; Technical ${Math.round(cri.weights.T * 100)}% &middot; Resume ${Math.round(cri.weights.R * 100)}% &middot; ${typeLabel} ${Math.round(cri.weights.C * 100)}% &middot; Communication ${Math.round(cri.weights.I * 100)}% &middot; Projects/Certifications ${Math.round(cri.weights.P * 100)}% &mdash; with skill gaps, recommendations and a personalized roadmap.`;
+      }
+
+
+      // Gauge
+      drawGauge(cri);
+
+      // Fetch and display Role Readiness Benchmark
+      try {
+        const token = sessionStorage.getItem("access_token");
+        if (token && twin.profile && twin.profile.domain && twin.profile.role) {
+          const gapRes = await apiFetch(API_BASE_URL + `/skill-gaps?target_domain=${encodeURIComponent(twin.profile.domain)}&target_role=${encodeURIComponent(twin.profile.role)}`);
+
+          const totalRoleSkills = (cri.gaps && cri.gaps.length) ? cri.gaps.length : (gapRes.total_required_skills || 9);
+          const highGaps = (cri.gaps && cri.gaps.length)
+            ? cri.gaps.filter(g => !g.has).length
+            : (gapRes.high_priority_gaps || 0);
+
+          const bParts = [
+            { color: '#45D8C0', label: 'Target Role', val: gapRes.target_role || twin.profile.role, desc: 'The specific role evaluated for these skill gaps.' },
+            { color: '#F2A93B', label: 'Benchmark Sources', val: (gapRes.benchmark_sources && gapRes.benchmark_sources.length) ? gapRes.benchmark_sources.join(', ') : 'ESCO 1.2.1, O*NET 31.0', desc: 'Official occupational data sources used for comparison (O*NET, ESCO).' },
+            { color: '#7C9CF2', label: 'Total Required Skills', val: totalRoleSkills, desc: 'Total number of skills defined by the benchmark for this role.' },
+            { color: '#F2545B', label: 'High Priority Gaps', val: highGaps, desc: 'Critical skills where you have zero or insufficient evidence.' }
+          ];
+
+          document.getElementById('benchmark-legend').innerHTML = `<h4 style="margin:0 0 16px; font-size:14px; font-weight:600; text-transform:uppercase; color:var(--muted); letter-spacing:0.5px;">Role Readiness Benchmark</h4>` + bParts.map(p => `
+      <div class="legend-row" style="flex-wrap: wrap; margin-bottom: 8px;">
+        <div style="display:flex; width:100%; align-items:center;">
+          <span class="legend-swatch" style="background:${p.color}"></span>
+          <span class="legend-label" style="font-weight:600;">${p.label}</span>
+          <span class="legend-val mono">${p.val}</span>
+        </div>
+        <div style="width:100%; font-size:12px; color:var(--muted); padding-left:18px; margin-top:2px;">
+          ${p.desc}
+        </div>
+      </div>
+      `).join('');
+        } else {
+          document.getElementById('benchmark-legend').innerHTML = '<p style="color:var(--muted);font-size:13px;">Set your target domain and role in your profile to view role readiness benchmarks.</p>';
+        }
+      } catch (e) {
+        console.error("Error fetching skill gaps for benchmark details", e);
+        document.getElementById('benchmark-legend').innerHTML = `<p style="color:var(--red);font-size:13px;">Error loading benchmark data: ${e.message}</p>`;
+      }
+
+
+      // Explainability
+      const strengths = cri.gaps.filter(g => g.has).map(g => g.skill);
+      const weaknesses = cri.gaps.filter(g => !g.has).map(g => g.skill);
+      document.getElementById('sg-strengths').innerHTML = strengths.length ? strengths.map(s => `<li>✓ ${s}</li>`).join('') : '<li>No matched required skills yet</li>';
+      document.getElementById('sg-weaknesses').innerHTML = weaknesses.length ? weaknesses.map(s => `<li>✗ ${s}</li>`).join('') : '<li>No gaps — great work</li>';
+
+      // Gaps tab
+      document.getElementById('gaps-role-line').textContent = `Comparing your Digital Twin against the ${twin.profile.domain} skill benchmark (target role: ${twin.profile.role}) — ${cri.gaps.length} tracked skills.`;
+      const isCriticalCRI = (cri.total !== undefined && cri.total < 50);
+      document.getElementById('gaps-list').innerHTML = cri.gaps.slice().sort((a, b) => b.importance - a.importance).map(g => {
+        const priority = g.has ? null : ((g.importance >= 4 || isCriticalCRI) ? 'critical' : (g.importance >= 3 ? 'moderate' : 'weak'));
+        return `<div class="gap-row">
+      <span class="gap-skill">${g.has ? '✓' : '✗'} ${g.skill}</span>
+      ${g.has ? '<span class="tag-pill pill-ok">Matched</span>' : `<span class="gap-priority pr-${priority}">${priority}</span>`}
+    </div>`;
+      }).join('');
+
+      // Recommendations & Roadmap tab via ML API
+      try {
+        const token = sessionStorage.getItem("access_token");
+        if (token) {
+          document.getElementById('recs-list').innerHTML = '<div style="padding:20px;text-align:center;"><span class="spinner" style="border-color:var(--cyan);border-bottom-color:transparent;display:inline-block;margin-right:10px;"></span> Loading personalized ML recommendations...</div>';
+          document.getElementById('roadmap-track').innerHTML = '<div style="padding:20px;text-align:center;"><span class="spinner" style="border-color:var(--cyan);border-bottom-color:transparent;display:inline-block;margin-right:10px;"></span> Generating roadmap...</div>';
+
+          const recsRes = await apiFetch(API_BASE_URL + '/recommendations?top_k=5');
+
+          if (recsRes.recommendation_status === "INSUFFICIENT_EVIDENCE") {
+            const comp = recsRes.missing_components ? recsRes.missing_components.join(", ") : "some data";
+            document.getElementById('recs-list').innerHTML = `<p style="color:var(--muted);font-size:13px;">Cannot generate recommendations. Missing components: ${comp}. Please complete your profile and assessments.</p>`;
+            document.getElementById('roadmap-track').innerHTML = `<p style="color:var(--muted);font-size:13px;">Cannot generate roadmap until recommendations are available.</p>`;
+          } else if (!recsRes.recommendations || recsRes.recommendations.length === 0) {
+            document.getElementById('recs-list').innerHTML = '<p style="color:var(--muted);font-size:13px;">No critical gaps found — nice work. Consider deepening your strongest skills instead.</p>';
+            document.getElementById('roadmap-track').innerHTML = '<div class="week-block"><div class="wk">Week 1–2</div><div class="wtitle">Advanced practice in your strongest area</div></div>';
+          } else {
+            // Render recommendations
+            document.getElementById('recs-list').innerHTML = recsRes.recommendations.map((r, idx) => {
+              const priority = r.priority || 'Medium';
+              const pClass = priority === 'High' ? 'pill-warn' : (priority === 'Medium' ? 'pill-ok' : 'pill-off');
+              const rankNum = r.rank || (idx + 1);
+              return `<div class="rec-card">
+               <div class="rec-card-top">
+                 <h4><span style="color:var(--cyan);font-family:'IBM Plex Mono',monospace;margin-right:8px;">#${rankNum}</span>${r.title}</h4>
+                 <span class="tag-pill ${pClass}">${priority} priority</span>
+               </div>
+               <div class="rec-reason">${r.reason}</div>
+               <div class="rec-meta">
+                 <div class="rec-meta-item">Rank<b>#${rankNum}</b></div>
+                 <div class="rec-meta-item">Action Type<b>${r.action_type}</b></div>
+                 <div class="rec-meta-item">Skill Gap<b>${r.supporting_gap}</b></div>
+                 <div class="rec-meta-item">Predicted Usefulness<b>${r.predicted_score.toFixed(2)}</b></div>
+                 <div class="rec-meta-item">Est. Effort<b>${r.estimated_effort_hours}h</b></div>
+               </div>
+             </div>`;
+            }).join('');
+
+            // Render roadmap
+            if (recsRes.roadmap && recsRes.roadmap.length > 0) {
+              document.getElementById('roadmap-track').innerHTML = recsRes.roadmap.map(step => `
+                <div class="week-block">
+                  <div class="wk">${step.week_range}</div>
+                  <div class="wtitle">${step.title}</div>
+                  <div style="font-size:11px;color:var(--muted);margin-top:5px;line-height:1.4;">${step.description}</div>
+                  <div style="font-size:11px;color:var(--cyan);margin-top:6px;font-family:'IBM Plex Mono',monospace;">${step.focus_skill} • ${step.action_type}</div>
+                </div>
+              `).join('');
+            } else {
+              // Fallback based on recommendations without repeating generic filler
+              const weeks = [];
+              let wk = 1;
+              recsRes.recommendations.forEach(r => {
+                weeks.push({ wk: `Week ${wk}–${wk + 1}`, title: r.title, desc: r.reason, skill: r.supporting_gap, type: r.action_type });
+                wk += 2;
+              });
+              document.getElementById('roadmap-track').innerHTML = weeks.map(w => `
+                <div class="week-block">
+                  <div class="wk">${w.wk}</div>
+                  <div class="wtitle">${w.title}</div>
+                  <div style="font-size:11px;color:var(--muted);margin-top:5px;line-height:1.4;">${w.desc}</div>
+                  <div style="font-size:11px;color:var(--cyan);margin-top:6px;font-family:'IBM Plex Mono',monospace;">${w.skill} • ${w.type}</div>
+                </div>
+              `).join('');
+            }
+          }
+        }
+      } catch (e) {
+        console.error("Error fetching recommendations", e);
+        document.getElementById('recs-list').innerHTML = `<p style="color:var(--red);font-size:13px;">Error loading ML recommendations: ${e.message}</p>`;
+        document.getElementById('roadmap-track').innerHTML = `<p style="color:var(--red);font-size:13px;">Error generating roadmap.</p>`;
+      }
+    }
+
+    function suggestProject(skill) {
+      const map = {
+        "Docker": "Containerize an existing ML/web project",
+        "Cloud": "Deploy a model or app on a free-tier cloud instance",
+        "Deep Learning": "Build a CNN image classifier",
+        "TensorFlow/PyTorch": "Reimplement a classic model from scratch",
+        "DSA": "Solve 2 problems/day for 3 weeks on a practice platform",
+        "Power BI": "Build a dashboard from a public dataset",
+        "Statistics": "Redo an A/B test analysis on sample data",
+        "React": "Rebuild this dashboard's UI in React",
+        "Node.js": "Build a REST API for a small app",
+        "Git": "Contribute to a small open-source repo"
+      };
+      return map[skill] || ('Small applied project using ' + skill);
+    }
+
+    function drawGauge(cri) {
+      const typeLabel = { coding: 'Coding', sql: 'SQL', quiz: 'Quiz' }[getAssessmentType()] || 'Coding';
+      const parts = [
+        { label: 'Technical Skill (T)', val: cri.T, weight: cri.weights ? Math.round(cri.weights.T * 100) : 30, color: '#45D8C0', desc: `Based on your ${twin.profile.domain} technical knowledge assessment.` },
+        { label: 'Resume Quality (R)', val: cri.R, weight: cri.weights ? Math.round(cri.weights.R * 100) : 15, color: '#F2A93B', desc: 'Based on the quality and structure of your uploaded resume.' },
+        { label: `Coding (${typeLabel})`, val: cri.C, weight: cri.weights ? Math.round(cri.weights.C * 100) : 20, color: '#7C9CF2', desc: 'Based on your coding/SQL assessment performance.' },
+        { label: 'Interview (I)', val: cri.I, weight: cri.weights ? Math.round(cri.weights.I * 100) : 15, color: '#F2545B', desc: 'Based on your interview assessment.' },
+        { label: 'Projects & Certs (P)', val: cri.P, weight: cri.weights ? Math.round(cri.weights.P * 100) : 20, color: '#C77DF2', desc: 'Based on the relevance of your projects and certifications to your target role.' }
+      ];
+      const cx = 100, cy = 100, baseR = 88;
+      let svg = `<circle cx="${cx}" cy="${cy}" r="${baseR}" fill="none" stroke="#1B2130" stroke-width="10"/>`;
+      parts.forEach((p, i) => {
+        const r = baseR - i * 15;
+        const circumference = 2 * Math.PI * r;
+        const dash = (p.val / 100) * circumference;
+        svg += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${p.color}" stroke-width="8" stroke-linecap="round"
+      stroke-dasharray="${dash} ${circumference}" transform="rotate(-90 ${cx} ${cy})" opacity="0.95"/>`;
+      });
+      svg += `<text x="100" y="94" text-anchor="middle" class="gauge-score mono">${cri.total}</text>
+          <text x="100" y="116" text-anchor="middle" fill="#8A93A6" font-size="11" font-family="IBM Plex Mono">/ 100</text>`;
+      document.getElementById('gauge-svg').innerHTML = svg;
+
+      document.getElementById('gauge-legend').innerHTML = parts.map(p => `
+    <div class="legend-row" style="flex-wrap: wrap; margin-bottom: 8px;">
+      <div style="display:flex; width:100%; align-items:center;">
+        <span class="legend-swatch" style="background:${p.color}"></span>
+        <span class="legend-label" style="font-weight:600;">${p.label}</span>
+        <span class="legend-val mono">${p.val}</span>
+        <span class="legend-weight">×${p.weight}%</span>
+      </div>
+      <div style="width:100%; font-size:12px; color:var(--muted); padding-left:18px; margin-top:2px;">
+        ${p.desc}
+      </div>
+    </div>
+  `).join('');
+    }
+
+    // CRI sub-tabs 
+    function switchCriTab(sub) {
+      document.querySelectorAll('#page-cri .cri-tab').forEach(t => t.classList.toggle('active', t.dataset.sub === sub));
+      document.querySelectorAll('#page-cri .subpage').forEach(s => s.classList.remove('active'));
+      document.getElementById('sub-' + sub).classList.add('active');
+    }
+
+  </script>
+</body>
+
+</html>

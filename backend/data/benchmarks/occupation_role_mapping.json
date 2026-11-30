@@ -1,0 +1,146 @@
+[
+  {
+    "application_role": "Software Engineer",
+    "application_domain": "Software Development",
+    "source": "O*NET",
+    "source_occupation_id": "15-1252.00",
+    "source_occupation_title": "Software Developers",
+    "mapping_method": "DIRECT",
+    "mapping_confidence": "HIGH"
+  },
+  {
+    "application_role": "Software Engineer",
+    "application_domain": "Software Development",
+    "source": "ESCO",
+    "source_occupation_id": "http://data.europa.eu/esco/occupation/f2b15a0e-e65a-438a-affb-29b9d50b77d1",
+    "source_occupation_title": "software developer",
+    "mapping_method": "DIRECT",
+    "mapping_confidence": "HIGH"
+  },
+  {
+    "application_role": "Full Stack Developer",
+    "application_domain": "Full-Stack Development",
+    "source": "O*NET",
+    "source_occupation_id": "15-1254.00",
+    "source_occupation_title": "Web Developers",
+    "mapping_method": "CLOSEST_SUPPORTED_OCCUPATION",
+    "mapping_confidence": "MEDIUM"
+  },
+  {
+    "application_role": "Full Stack Developer",
+    "application_domain": "Full-Stack Development",
+    "source": "ESCO",
+    "source_occupation_id": "http://data.europa.eu/esco/occupation/c40a2919-48a9-40ea-b506-1f34f693496d",
+    "source_occupation_title": "web developer",
+    "mapping_method": "CLOSEST_SUPPORTED_OCCUPATION",
+    "mapping_confidence": "MEDIUM"
+  },
+  {
+    "application_role": "Backend Developer",
+    "application_domain": "Backend Development",
+    "source": "O*NET",
+    "source_occupation_id": "15-1254.00",
+    "source_occupation_title": "Web Developers",
+    "mapping_method": "CLOSEST_SUPPORTED_OCCUPATION",
+    "mapping_confidence": "LOW"
+  },
+  {
+    "application_role": "Backend Developer",
+    "application_domain": "Backend Development",
+    "source": "ESCO",
+    "source_occupation_id": "http://data.europa.eu/esco/occupation/c40a2919-48a9-40ea-b506-1f34f693496d",
+    "source_occupation_title": "web developer",
+    "mapping_method": "CLOSEST_SUPPORTED_OCCUPATION",
+    "mapping_confidence": "LOW"
+  },
+  {
+    "application_role": "Frontend Developer",
+    "application_domain": "Frontend Development",
+    "source": "O*NET",
+    "source_occupation_id": "15-1254.00",
+    "source_occupation_title": "Web Developers",
+    "mapping_method": "CLOSEST_SUPPORTED_OCCUPATION",
+    "mapping_confidence": "LOW"
+  },
+  {
+    "application_role": "Frontend Developer",
+    "application_domain": "Frontend Development",
+    "source": "ESCO",
+    "source_occupation_id": "http://data.europa.eu/esco/occupation/c40a2919-48a9-40ea-b506-1f34f693496d",
+    "source_occupation_title": "web developer",
+    "mapping_method": "CLOSEST_SUPPORTED_OCCUPATION",
+    "mapping_confidence": "LOW"
+  },
+  {
+    "application_role": "Data Analyst",
+    "application_domain": "Data Analytics",
+    "source": "O*NET",
+    "source_occupation_id": "15-2051.01",
+    "source_occupation_title": "Business Intelligence Analysts",
+    "mapping_method": "CLOSEST_SUPPORTED_OCCUPATION",
+    "mapping_confidence": "MEDIUM"
+  },
+  {
+    "application_role": "Data Analyst",
+    "application_domain": "Data Analytics",
+    "source": "ESCO",
+    "source_occupation_id": "http://data.europa.eu/esco/occupation/d3edb8f8-3a06-47a0-8fb9-9b212c006aa2",
+    "source_occupation_title": "data analyst",
+    "mapping_method": "DIRECT",
+    "mapping_confidence": "HIGH"
+  },
+  {
+    "application_role": "Data Scientist",
+    "application_domain": "Data Science",
+    "source": "O*NET",
+    "source_occupation_id": "15-2051.00",
+    "source_occupation_title": "Data Scientists",
+    "mapping_method": "DIRECT",
+    "mapping_confidence": "HIGH"
+  },
+  {
+    "application_role": "Data Scientist",
+    "application_domain": "Data Science",
+    "source": "ESCO",
+    "source_occupation_id": "http://data.europa.eu/esco/occupation/258e46f9-0075-4a2e-adae-1ff0477e0f30",
+    "source_occupation_title": "data scientist",
+    "mapping_method": "DIRECT",
+    "mapping_confidence": "HIGH"
+  },
+  {
+    "application_role": "Machine Learning Engineer",
+    "application_domain": "AI / Machine Learning",
+    "source": "O*NET",
+    "source_occupation_id": "15-2051.00",
+    "source_occupation_title": "Data Scientists",
+    "mapping_method": "PARENT_OCCUPATION",
+    "mapping_confidence": "MEDIUM"
+  },
+  {
+    "application_role": "Machine Learning Engineer",
+    "application_domain": "AI / Machine Learning",
+    "source": "ESCO",
+    "source_occupation_id": "http://data.europa.eu/esco/occupation/35553663-deab-4d9a-bf22-15c1625d28e8",
+    "source_occupation_title": "artificial intelligence engineer",
+    "mapping_method": "CLOSEST_SUPPORTED_OCCUPATION",
+    "mapping_confidence": "MEDIUM"
+  },
+  {
+    "application_role": "Cloud/DevOps Engineer",
+    "application_domain": "DevOps / SRE",
+    "source": "O*NET",
+    "source_occupation_id": "15-1299.08",
+    "source_occupation_title": "Computer Systems Engineers/Architects",
+    "mapping_method": "CLOSEST_SUPPORTED_OCCUPATION",
+    "mapping_confidence": "LOW"
+  },
+  {
+    "application_role": "Cloud/DevOps Engineer",
+    "application_domain": "DevOps / SRE",
+    "source": "ESCO",
+    "source_occupation_id": "http://data.europa.eu/esco/occupation/cc867bee-ab5c-427f-9244-f7a204d9574b",
+    "source_occupation_title": "cloud DevOps engineer",
+    "mapping_method": "DIRECT",
+    "mapping_confidence": "HIGH"
+  }
+]

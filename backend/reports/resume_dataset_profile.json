@@ -1,0 +1,58 @@
+{
+  "dataset_path": "C:\\Users\\cheedella.karthikeya\\OneDrive\\Desktop\\final_year_project\\resume dataset",
+  "csv_exists": true,
+  "pdf_base_exists": true,
+  "row_count": 2484,
+  "column_count": 4,
+  "columns": [
+    "ID",
+    "Resume_str",
+    "Resume_html",
+    "Category"
+  ],
+  "null_summary": {
+    "ID": 0,
+    "Resume_str": 0,
+    "Resume_html": 0,
+    "Category": 0
+  },
+  "duplicate_count": 0,
+  "id_unique_count": 2484,
+  "category_column": "Category",
+  "category_distribution": {
+    "INFORMATION-TECHNOLOGY": 120,
+    "BUSINESS-DEVELOPMENT": 120,
+    "ADVOCATE": 118,
+    "CHEF": 118,
+    "ENGINEERING": 118,
+    "ACCOUNTANT": 118,
+    "FINANCE": 118,
+    "FITNESS": 117,
+    "AVIATION": 117,
+    "SALES": 116,
+    "BANKING": 115,
+    "HEALTHCARE": 115,
+    "CONSULTANT": 115,
+    "CONSTRUCTION": 112,
+    "PUBLIC-RELATIONS": 111,
+    "HR": 110,
+    "DESIGNER": 107,
+    "ARTS": 103,
+    "TEACHER": 102,
+    "APPAREL": 97,
+    "DIGITAL-MEDIA": 96,
+    "AGRICULTURE": 63,
+    "AUTOMOBILE": 36,
+    "BPO": 22
+  },
+  "category_count": 24,
+  "resume_str_stats": {
+    "missing_or_empty": 0,
+    "min_length": 21,
+    "max_length": 38842,
+    "avg_length": 6295.3087761674715
+  },
+  "resume_html_populated": 2484,
+  "pdf_directory_count": 24,
+  "total_pdf_count": 2428
+}

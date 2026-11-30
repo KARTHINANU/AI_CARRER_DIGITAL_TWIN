@@ -1,0 +1,110 @@
+{
+    "model_selected": "RandomForestRegressor",
+    "hyperparameters": {
+        "n_estimators": 100,
+        "max_depth": 15,
+        "min_samples_leaf": 5,
+        "random_state": 42
+    },
+    "dataset_split": {
+        "train_learners": 1600,
+        "val_learners": 200,
+        "test_learners": 200
+    },
+    "regression_metrics": {
+        "mae": 0.0879,
+        "rmse": 0.1208,
+        "r2": 0.4729
+    },
+    "baseline_comparison": {
+        "ndcg_at_3": {
+            "baseline": 0.768,
+            "ml": 0.8091,
+            "diff": 0.0412
+        },
+        "precision_at_3": {
+            "baseline": 0.0683,
+            "ml": 0.07,
+            "diff": 0.0017
+        },
+        "recall_at_3": {
+            "baseline": 0.9925,
+            "ml": 0.995,
+            "diff": 0.0025
+        },
+        "ndcg_at_5": {
+            "baseline": 0.7903,
+            "ml": 0.8214,
+            "diff": 0.031
+        },
+        "precision_at_5": {
+            "baseline": 0.043,
+            "ml": 0.043,
+            "diff": 0.0
+        },
+        "recall_at_5": {
+            "baseline": 0.9975,
+            "ml": 0.9975,
+            "diff": 0.0
+        }
+    },
+    "robustness_statistics": {
+        "ndcg_at_3_mean_improvement": 0.0412,
+        "ndcg_at_3_median_improvement": 0.0305,
+        "ndcg_at_3_std_improvement": 0.1714,
+        "ml_win_percentage": 60.5,
+        "baseline_win_percentage": 30.0,
+        "tie_percentage": 9.5
+    },
+    "feature_importance_top_10": [
+        {
+            "feature": "target_skill_gap_priority",
+            "importance": 0.3295
+        },
+        {
+            "feature": "difficulty_level",
+            "importance": 0.1367
+        },
+        {
+            "feature": "overall_cri",
+            "importance": 0.0786
+        },
+        {
+            "feature": "action_type_CERTIFICATION",
+            "importance": 0.0696
+        },
+        {
+            "feature": "target_skill_gap_magnitude",
+            "importance": 0.0634
+        },
+        {
+            "feature": "resume_score",
+            "importance": 0.0364
+        },
+        {
+            "feature": "estimated_effort_hours",
+            "importance": 0.0341
+        },
+        {
+            "feature": "interview_score",
+            "importance": 0.0319
+        },
+        {
+            "feature": "coding_score",
+            "importance": 0.031
+        },
+        {
+            "feature": "projects_certifications_score",
+            "importance": 0.0308
+        }
+    ],
+    "leakage_checks": {
+        "usefulness_score_used_as_feature": false,
+        "train_test_overlap": false,
+        "hyperparameters_tuned_on_test": false
+    },
+    "artifact_paths": {
+        "model": "backend/ml/models/recommendation_model.joblib",
+        "metadata": "backend/ml/models/recommendation_model_metadata.json"
+    }
+}
